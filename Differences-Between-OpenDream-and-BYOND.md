@@ -1,7 +1,7 @@
 This is a work-in-progress guide describing the major differences between OpenDream and [BYOND](http://www.byond.com/).
 
 ## Breaking Changes
-Various things cannot or will not be reconciled between OpenDream and BYOND. Note that all unsupported procs should throw a compile-time warning if you try to use them in your DM code.
+Various things cannot or will not be reconciled between OpenDream and BYOND. **Note that all unsupported procs should throw a compile-time warning if you try to use them in your DM code.**
 
 ### Hub Support
 Since OpenDream does not have an equivalent to the BYOND hub, no procs or vars related to the hub will be functional, such as `GetMedal()`.
