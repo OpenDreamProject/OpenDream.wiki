@@ -1,0 +1,16 @@
+This is a work-in-progress guide describing the major differences between OpenDream and [BYOND](http://www.byond.com/).
+
+## Breaking Changes
+Various things cannot or will not be reconciled between OpenDream and BYOND. Note that all unsupported procs should throw a compile-time warning if you try to use them in your DM code.
+
+### Hub Support
+Since OpenDream does not have an equivalent to the BYOND hub, no procs or vars related to the hub will be functional, such as `GetMedal()`.
+
+### BYOND Membership
+Since we are not affiliated with BYOND, all users are treated as if they are not members. Procs like `IsByondMember()` will always return false.
+
+## Enhancements
+The point of OpenDream is not just to provide an open-source implementation of Dream Maker, but to improve upon it. These enhancements are currently a very low priority compared to improving BYOND compatibility, but as a proof-of-concept there is now a limited form of static typing for procs.
+
+### Proc Static Typing (Currently Unmerged)
+Procs now support a limited form of static typing. A more-detailed writeup will come when this feature is merged.
