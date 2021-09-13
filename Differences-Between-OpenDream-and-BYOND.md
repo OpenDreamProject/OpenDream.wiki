@@ -12,6 +12,9 @@ Since we are not affiliated with BYOND, all users are treated as if they are not
 ### External DLLs
 All DLLs made for BYOND games are compiled targeting 32-bit. OpenDream targets 64-bit and DLLs will need to be recompiled.
 
+### Text Encoding
+BYOND uses UTF-8, while C# uses UTF-16.
+
 ## Enhancements
 The point of OpenDream is not just to provide an open-source implementation of Dream Maker, but to improve upon it. These enhancements are currently a very low priority compared to improving BYOND compatibility, but as a proof-of-concept there is now a limited form of static typing for procs.
 
