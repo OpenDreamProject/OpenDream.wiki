@@ -18,7 +18,7 @@ All DLLs made for BYOND games are compiled targeting 32-bit. OpenDream targets 6
 BYOND uses UTF-8, while C# uses UTF-16. As a result, `length()` and other text procs may return a different value for some strings.
 
 ## Enhancements
-The point of OpenDream is not just to provide an open-source implementation of Dream Maker, but to improve upon it. These enhancements are currently a very low priority compared to improving BYOND compatibility, but as a proof-of-concept there is now a limited form of static typing for procs.
+The point of OpenDream is not just to provide an open-source implementation of Dream Maker, but to improve upon it. These enhancements are currently a very low priority compared to improving BYOND compatibility.
 
 ### Proc Static Typing (Unmerged Proof-of-Concept)
 Procs can now support a limited form of static typing. More details [here](https://github.com/wixoaGit/OpenDream/pull/336).
