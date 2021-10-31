@@ -20,5 +20,5 @@ BYOND uses UTF-8, while C# uses UTF-16. As a result, `length()` may return a dif
 ## Enhancements
 The point of OpenDream is not just to provide an open-source implementation of Dream Maker, but to improve upon it. These enhancements are currently a very low priority compared to improving BYOND compatibility, but as a proof-of-concept there is now a limited form of static typing for procs.
 
-### Proc Static Typing (Currently Unmerged)
-Procs now support a limited form of static typing. A more-detailed writeup will come when this feature is merged.
+### Proc Static Typing (Unmerged Proof-of-Concept)
+Procs can now support a limited form of static typing. More details [here](https://github.com/wixoaGit/OpenDream/pull/336).
