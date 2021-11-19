@@ -30,4 +30,4 @@ CEF embeds a modern web browser in OpenDream, providing a more modern and featur
 OpenDream targets 64-bit operating systems, allowing developers to completely ignore memory efficiency on a level not seen since Minecraft.
 
 ### Proc Static Typing (Unmerged Proof-of-Concept)
-Procs can now support a limited form of static typing. More details [here](https://github.com/wixoaGit/OpenDream/pull/336).
+An unmerged proof-of-concept proc static typing has been written. More details [here](https://github.com/wixoaGit/OpenDream/pull/336).
