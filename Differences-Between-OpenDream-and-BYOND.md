@@ -18,7 +18,16 @@ All DLLs made for BYOND games are compiled targeting 32-bit. OpenDream targets 6
 BYOND uses UTF-8, while C# uses UTF-16. As a result, `length()` and other text procs may return a different value for some strings.
 
 ## Enhancements
-The point of OpenDream is not just to provide an open-source implementation of Dream Maker, but to improve upon it. These enhancements are currently a very low priority compared to improving BYOND compatibility.
+The point of OpenDream is not just to provide an open-source implementation of Dream Maker, but to improve on it. These enhancements are currently a very low priority compared to improving BYOND compatibility.
+
+### Native Linux Support
+With the impending switch to CEF via the RobustToolbox branch, all aspects of OpenDream will natively support Linux including the client.
+
+### Chromium Embedded Framework
+CEF embeds a modern web browser in OpenDream, providing a more modern and feature-filled alternative to BYOND's Internet Explorer 11.
+
+### 64-bit
+OpenDream targets 64-bit operating systems, allowing developers to completely ignore memory efficiency on a level not seen since Minecraft.
 
 ### Proc Static Typing (Unmerged Proof-of-Concept)
 Procs can now support a limited form of static typing. More details [here](https://github.com/wixoaGit/OpenDream/pull/336).
