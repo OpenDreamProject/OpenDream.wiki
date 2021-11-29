@@ -21,7 +21,7 @@ BYOND uses UTF-8, while C# uses UTF-16. As a result, `length()` and other text p
 The point of OpenDream is not just to provide an open-source implementation of Dream Maker, but to improve on it. These enhancements are currently a very low priority compared to improving BYOND compatibility.
 
 ### Native Linux Support
-With the impending switch to CEF via the RobustToolbox branch, all aspects of OpenDream will natively support Linux including the client.
+All aspects of OpenDream natively support Linux including the client.
 
 ### Chromium Embedded Framework
 CEF embeds a modern web browser in OpenDream, providing a more modern and feature-filled alternative to BYOND's Internet Explorer 11.
