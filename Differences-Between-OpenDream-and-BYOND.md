@@ -29,5 +29,8 @@ CEF embeds a modern web browser in OpenDream, providing a more modern and featur
 ### 64-bit
 OpenDream targets 64-bit operating systems, allowing developers to completely ignore memory efficiency on a level not seen since Minecraft.
 
+### Multi-threaded Map Updates
+BYOND wastes a portion of each tick just sending map updates (see `world.map_cpu`). Robust Toolbox's PVS is multithreaded and largely won't have any detrimental effects on other game processing.
+
 ### Proc Static Typing (Unmerged Proof-of-Concept)
 An unmerged proof-of-concept for proc static typing has been written. More details [here](https://github.com/wixoaGit/OpenDream/pull/336).
