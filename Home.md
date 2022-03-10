@@ -1,1 +1,11 @@
-Welcome to the OpenDream wiki!
+### Welcome to the OpenDream wiki!
+
+This is the home of all kinds of information related to OpenDream. Below are all of the pages, grouped by category.
+
+### Compiler
+Pages related to the DM compiler, specifically.
+* [[Compiler Options]] - The various arguments you can pass to the compiler
+
+### General
+Anything without a dedicated category.
+* [[Differences Between OpenDream and BYOND]] - Some things in OpenDream are not identical to BYOND.
