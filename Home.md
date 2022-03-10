@@ -1,6 +1,5 @@
-### Welcome to the OpenDream wiki!
-
-This is the home of all kinds of information related to OpenDream. Below are all of the pages, grouped by category.
+### Welcome
+Welcome to the OpenDream wiki! This is the home of all kinds of information related to OpenDream. Below are all of the pages, grouped by category.
 
 ### Compiler
 Pages related to the DM compiler, specifically.
