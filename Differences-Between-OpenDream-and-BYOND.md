@@ -1,4 +1,4 @@
-This is a work-in-progress guide describing the major differences between OpenDream and [BYOND](http://www.byond.com/).
+This is a work-in-progress guide describing the major differences between OpenDream and [BYOND](http://www.byond.com/). Things are added/removed as development progresses, and this list is non-exhaustive.
 
 ## Breaking Changes
 Various things cannot or will not be reconciled between OpenDream and BYOND. 
