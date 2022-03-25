@@ -3,3 +3,4 @@ Here is a list of optional arguments you can pass to the compiler:
 * `--dump-preprocessor` - Dumps the output of the preprocessor to a DM file in the same dir as the file you're compiling. Useful for debugging preprocessor errors.
 * `--no-standard` - Excludes the [standard library](https://github.com/wixoaGit/OpenDream/tree/master/DMCompiler/DMStandard). This will likely cause compilation to fail.
 * `--verbose` - The compiler will print more details about what it's currently doing. Mainly useful if you think you're getting stuck in an infinite loop.
+* `--skip-bad-args` - Passing an invalid arg to OpenDream will result in a compiler warning instead of a compiler error. This is to make life easier for developers, and will be removed when the compiler is more stable.
