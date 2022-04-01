@@ -1,6 +1,8 @@
 This is a work-in-progress guide describing the major differences between OpenDream and [BYOND](http://www.byond.com/). Things are added/removed as development progresses, and this list is non-exhaustive.
 
-## Breaking Changes
+***
+
+# Breaking Changes
 Various things cannot or will not be reconciled between OpenDream and BYOND. 
 
 **Note that all unsupported procs should throw a compile-time warning if you try to use them in your DM code.**
@@ -17,7 +19,9 @@ All DLLs made for BYOND games are compiled targeting 32-bit. OpenDream targets 6
 ### Text Encoding
 BYOND uses UTF-8, while C# uses UTF-16. As a result, `length()` and other text procs may return a different value for some strings.
 
-## Enhancements
+***
+
+# Enhancements
 The point of OpenDream is not just to provide an open-source implementation of Dream Maker, but to improve on it. These enhancements are currently a very low priority compared to improving BYOND compatibility.
 
 ### Instantaneous Hard Deletions
