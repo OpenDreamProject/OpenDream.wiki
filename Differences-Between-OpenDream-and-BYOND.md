@@ -21,21 +21,21 @@ BYOND uses UTF-8, while C# uses UTF-16. As a result, `length()` and other text p
 The point of OpenDream is not just to provide an open-source implementation of Dream Maker, but to improve on it. These enhancements are currently a very low priority compared to improving BYOND compatibility.
 
 ### Instantaneous Hard Deletions
-There are two types of deletions in BYOND: hard and soft. Soft deletion occurs automatically when an atom's reference count is zero. Hard deletions occur when `del()` is explicitly called on an atom with a non-zero ref count. BYOND's garbage collector has to spend a _large_ chunk of time finding and clearing the remaining refs.
+There are two types of deletions in BYOND: hard and soft. Soft deletion occurs automatically when a datum's reference count is zero. Hard deletions occur when `del()` is explicitly called with a datum that has a non-zero ref count. BYOND's garbage collector has to spend a _large_ chunk of time finding and clearing the remaining refs.
 
-OpenDream offers instantaneous hard deletions with no time wasted doing ref searching. The only downside is that the memory is not actually freed until the .NET garbage collector runs.
+OpenDream implements instantaneous hard deletions with no time wasted doing ref searching. The only downsides are that the memory is not actually freed until the .NET garbage collector runs, and hard deletions have a small amount of memory overhead. A dedicated page with more information on our `del()` implementation is coming soon™.
 
 ### Native Linux Support
 All aspects of OpenDream natively support Linux including the client.
 
 ### Chromium Embedded Framework
-CEF embeds a modern web browser in OpenDream, providing a more modern and feature-filled alternative to BYOND's Internet Explorer 11.
+OpenDream ships with CEF, providing a more modern and feature-filled alternative to BYOND's Internet Explorer 11 (or IE8 on WINE).
 
 ### 64-bit
-OpenDream targets 64-bit operating systems, allowing developers to completely ignore memory efficiency on a level not seen since Minecraft.
+OpenDream targets 64-bit operating systems, enabling developers to completely ignore memory efficiency on a level not seen since Minecraft.
 
 ### Multi-threaded Map Updates
-BYOND wastes a portion of each tick just sending map updates (see `world.map_cpu`). Robust Toolbox's PVS is multithreaded and largely won't have any detrimental effects on other game processing.
+BYOND wastes a significant percentage of each tick just sending map updates (see `world.map_cpu`). Robust Toolbox's PVS is multithreaded and largely won't have any detrimental effects on other game processing.
 
 ### Proc Static Typing (Unmerged Proof-of-Concept)
 An unmerged proof-of-concept for proc static typing has been written. More details [here](https://github.com/wixoaGit/OpenDream/pull/336).
