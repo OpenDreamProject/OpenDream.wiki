@@ -36,7 +36,7 @@ All aspects of OpenDream natively support Linux including the client.
 OpenDream ships with CEF, providing a more modern and feature-filled alternative to BYOND's Internet Explorer 11 (or IE8 on WINE).
 
 ### 64-bit
-OpenDream targets 64-bit operating systems, enabling developers to completely ignore memory efficiency on a level not seen since Minecraft.
+OpenDream targets 64-bit operating systems, enabling developers to completely ignore memory efficiency on a level not seen since modded Minecraft.
 
 ### Multi-threaded Map Updates
 BYOND wastes a significant percentage of each tick just sending map updates (see `world.map_cpu`). Robust Toolbox's PVS is multithreaded and largely won't have any detrimental effects on other game processing.
