@@ -3,9 +3,17 @@ This is a general roadmap on the general flow of compiler support we're working 
 Keep in mind this is a general guideline. **We offer no guarantees, this is a volunteer project.** People can work on fixing what they want to.
 
 ```mermaid
-%%{init: {'themeVariables': { 'fontSize': '3em'}}}%%
+%%{init: {'themeVariables': { 'fontSize': '1.5em'}}}%%
 graph LR
-    Z[OpenDream Roadmap]
+    subgraph OpenDream Roadmap
+      direction LR
+      start1[ ] --->|Completed| stop1[ ]
+      style start1 height:0px;
+      style stop1 height:0px;
+      start2[ ] --->|In Progress| stop2[Codebase]
+      style start2 height:0px;
+      style stop2 stroke:green,stroke-width:4px,stroke-dasharray:6 9;
+    end
     A>stddef.dm] --> B
     B["OpenSS13 (Fixed)"] --> C
     C["NTStation (Fixed)"] --> D
