@@ -26,7 +26,7 @@ graph LR
     linkStyle 2 stroke:green;
 
     style D stroke:green
-    linkStyle 3 stroke:green,stroke:green,stroke-width:4px;
+    linkStyle 3 stroke:green;
 
     style E stroke:green,stroke-dasharray:6 9
 ```
