@@ -3,6 +3,7 @@ This is a general roadmap on the general flow of compiler support we're working 
 Keep in mind this is a general guideline. **We offer no guarantees, this is a volunteer project.** People can work on fixing what they want to.
 
 ```mermaid
+%%{init: {'themeVariables': { 'fontSize': '3em'}}}%%
 graph LR
     Z[OpenDream Roadmap]
     A>stddef.dm] --> B
