@@ -5,7 +5,7 @@ Keep in mind this is a general guideline. **We offer no guarantees, this is a vo
 ```mermaid
 graph LR
     Z[OpenDream Roadmap]
-    A[DMStandard] --> B
+    A>stddef.dm] --> B
     B[OpenSS13] --> C
     C[NTStation] --> D
     D[Paradise] --> E
@@ -14,6 +14,19 @@ graph LR
     G[Old Baycode] --> H
     H[Goonstation & Cursed Code]
     
+    style A stroke:green
+    linkStyle 0 stroke:green;
+
+    style B stroke:green
     click B "https://github.com/wixoaGit/OpenDream/milestone/1" _blank
+    linkStyle 1 stroke:green;
+
+    style C stroke:green
     click C "https://github.com/wixoaGit/OpenDream/milestone/2" _blank
+    linkStyle 2 stroke:green;
+
+    style D stroke:green
+    linkStyle 3 stroke:green,stroke:green,stroke-width:4px;
+
+    style E stroke:green,stroke-dasharray:6 9
 ```
