@@ -7,8 +7,8 @@ Keep in mind this is a general guideline. **We offer no guarantees, this is a vo
 graph LR
     Z[OpenDream Roadmap]
     A>stddef.dm] --> B
-    B[OpenSS13] --> C
-    C[NTStation] --> D
+    B["OpenSS13 (Fixed)"] --> C
+    C["NTStation (Fixed)"] --> D
     D[Paradise] --> E
     E[TG & Modern Downstreams] --> F
     F[Modern Baycode & Old TG Downstreams] --> G
@@ -29,5 +29,5 @@ graph LR
     style D stroke:green
     linkStyle 3 stroke:green;
 
-    style E stroke:green,stroke-dasharray:6 9
+    style E stroke:green,stroke-width:4px,stroke-dasharray:6 9;
 ```
