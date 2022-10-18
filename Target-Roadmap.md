@@ -18,9 +18,9 @@ graph LR
     B["OpenSS13 (Fixed)"] --> C
     C["NTStation (Fixed)"] --> D
     D[Paradise] --> E
-    E[TG & Modern Downstreams] --> F
-    F[Modern Baycode & Old TG Downstreams] --> G
-    G[Old Baycode] --> H
+    E[TG & New Downstreams] --> F
+    F[Bay & Old TG Downstreams] --> G
+    G[Old Bay] --> H
     H[Goonstation & Cursed Code]
     
 
