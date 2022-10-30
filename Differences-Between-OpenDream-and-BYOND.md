@@ -41,9 +41,9 @@ OpenDream targets 64-bit operating systems, enabling developers to completely ig
 ### Multi-threaded Map Updates
 BYOND wastes a significant percentage of each tick just sending map updates (see `world.map_cpu`). Robust Toolbox's PVS is multithreaded and largely won't have any detrimental effects on other game processing.
 
-### Much faster compilation times
+### Faster Compile Times
 
-BYOND is very slow to compile large codebases like SS13 by normal compiler standards. Our current unoptimized compiler generally can bring times from a minute or two down to ~10s.
+BYOND is very slow to compile large codebases like SS13 by normal compiler standards. Our compiler generally can bring times from a minute or so down to ~10s.
 
 ### Proc Static Typing (Unmerged Proof-of-Concept)
 An unmerged proof-of-concept for proc static typing has been written. More details [here](https://github.com/wixoaGit/OpenDream/pull/336).
