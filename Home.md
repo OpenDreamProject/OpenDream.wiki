@@ -11,3 +11,4 @@ Pages related to the DM compiler, specifically.
 ### General
 Anything without a dedicated category.
 * [[Differences Between OpenDream and BYOND]] - Some things in OpenDream are not identical to BYOND.
+* [[Debugger]] - Everything you need to know in order to use OpenDream's DM debugger.
