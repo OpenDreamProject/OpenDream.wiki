@@ -6,7 +6,7 @@ OpenDream has a [Debug Adapter Protocol](https://microsoft.github.io/debug-adapt
 2. Install extension [DreamMaker Language Client](https://marketplace.visualstudio.com/items?itemName=platymuus.dm-langclient).
 3. Install extension [OpenDream dev tools](https://github.com/SpaceManiac/vscode-opendream/releases/).
 
-### Option: create a workspace
+### Option 1: create a workspace
 
 This option allows dual DM and C# debugging and is the best option if you are developing OpenDream itself.
 
@@ -14,7 +14,7 @@ This option allows dual DM and C# debugging and is the best option if you are de
 2. Use "Add Folder to Workspace" to add your OpenDream source checkout to the workspace.
 3. Optionally save the workspace.
 
-### Option: configure source path
+### Option 2: configure source path
 
 This option gives faster turnaround if you are not editing or debugging OpenDream itself.
 
