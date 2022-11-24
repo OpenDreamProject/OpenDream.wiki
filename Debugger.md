@@ -30,8 +30,10 @@ This option gives faster turnaround if you are not editing or debugging OpenDrea
 ### Start
 
 * First select the OpenDream configuration in the "Run and Debug" tab (<kbd>Ctrl+Shift+D</kbd>).
-* Use "Debug: Start Debugging" (<kbd>F5</kbd>) to launch the debugger.
-* Use "Debug: Start Without Debugging" (<kbd>Ctrl+F5</kbd>) to launch the server.
+* Use "Debug: Start Debugging" (<kbd>F5</kbd>) to begin.
+  * If OpenDream is a workspace folder, the server will also be run with the .NET debugger.
+  * The client will be launched and connect to the server after the world initializes.
+* Use "Debug: Start Without Debugging" (<kbd>Ctrl+F5</kbd>) to run with the debugger disabled.
 * To pause as soon as possible, use "Debug: Start Debugging and Stop on Entry".
 
 ## Use
