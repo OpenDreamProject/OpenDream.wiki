@@ -43,7 +43,7 @@ BYOND wastes a significant percentage of each tick just sending map updates (see
 
 ### Faster Compile Times
 
-BYOND is very slow to compile large codebases like SS13 by normal compiler standards. Our compiler generally can bring times from a minute or so down to ~10s.
+BYOND is very slow to compile large codebases like SS13 by normal compiler standards. Your mileage will vary by hardware, but our compiler generally can bring times from a minute or so down to ~10s or less.
 
 ### Proc Static Typing (Unmerged Proof-of-Concept)
 An unmerged proof-of-concept for proc static typing has been written. More details [here](https://github.com/wixoaGit/OpenDream/pull/336).
