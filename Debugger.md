@@ -1,4 +1,4 @@
-OpenDream has a [Debug Adapter Protocol](https://microsoft.github.io/debug-adapter-protocol/)-compatible debugger. The debugger currently requires Visual Studio Code and a copy of OpenDream's source code. Note that using the debugger will build OpenDream in Debug mode, which will significantly decrease performance.
+OpenDream has a [Debug Adapter Protocol](https://microsoft.github.io/debug-adapter-protocol/)-compatible debugger. The debugger currently requires Visual Studio Code and a copy of OpenDream's source code. Note that using the debugger will currently build OpenDream in Debug mode, which will significantly decrease performance.
 
 ## Setup
 
