@@ -48,7 +48,7 @@ BYOND is very slow to compile large codebases like SS13 by normal compiler stand
 OpenDream includes a debugger with support for features like breakpoints, pausing on runtimes, disassembly, and more. You can find more info [here](https://github.com/OpenDreamProject/OpenDream/wiki/Debugger). Note that using the debugger will currently build OpenDream in Debug mode, which will significantly decrease performance.
 
 ### Pragmas
-The `#pragma` directive is a tool found in other languages for configuring compiler behavior, typically to change whether certain non-fatal compiler emissions will be warnings, errors, or suppressed entirely. This incredibly useful feature allows us to simultaneously maintain BYOND parity while also enabling us to implement a variety of optional lints to detect invalid or unintentional code that BYOND silently ignores. A dedicated page with more info on pragmas is coming soon™.
+The `#pragma` directive is a tool found in other languages for configuring compiler behavior, typically to change whether certain non-fatal compiler emissions will be warnings, errors, or suppressed entirely. This incredibly useful feature allows us to simultaneously maintain BYOND parity while also enabling us to implement a variety of optional lints to detect invalid or unintentional code that BYOND silently ignores. A dedicated page with more info on pragmas is available [here](https://github.com/OpenDreamProject/OpenDream/wiki/Pragmas---Error-Emissions).
 
 ### Proc Static Typing (Unmerged Proof-of-Concept)
 An unmerged proof-of-concept for proc static typing has been written. More details [here](https://github.com/wixoaGit/OpenDream/pull/336).
