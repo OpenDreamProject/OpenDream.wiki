@@ -1,5 +1,8 @@
 # `#pragma` - OpenDream error emission configuration
 Through the `#pragma` directive, the errors and warnings emitted by OD can be configured to suit your codebase.
+
+For the current default pragma settings and an up-to-date list of all pragmas, see [here](https://github.com/OpenDreamProject/OpenDream/blob/master/DMCompiler/DMStandard/DefaultPragmaConfig.dm)
+
 ## Parity vs. Sanity
 There are many undocumented, strange behaviours within the BYOND implementation of DM and its engine. This project aims to replicate this behaviour as best as we can, in order to maximize your ability to migrate onto our software.
 
