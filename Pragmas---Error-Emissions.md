@@ -129,6 +129,12 @@ A set statement has a definition which is invalid, likely because it is non-cons
  set desc = "You use this verb to say [WORD]!" //OD2302 - The description will be set to "hello there"
 ```
 
+## 2500 - MissingInterpolatedExpression
+A text macro (`\ref`, `\a`, `\him`, etc) was missing a required interpolated expression.
+```dm
+var/message = "\a vendomat" //OD2500 - This will produce a slightly malformed string
+```
+
 # Stylistic Configurable Errors (3000 - 3999)
 ## 3100 - EmptyBlock
 Fires if a control-flow keyword is used without its corresponding block. Does not fire for empty functions.
