@@ -4,7 +4,7 @@ OpenDream has a [Debug Adapter Protocol](https://microsoft.github.io/debug-adapt
 
 1. Install [Visual Studio Code](https://code.visualstudio.com/).
 2. Install extension [DreamMaker Language Client](https://marketplace.visualstudio.com/items?itemName=platymuus.dm-langclient).
-3. Install extension [OpenDream dev tools](https://github.com/SpaceManiac/vscode-opendream/releases/).
+3. Install extension [OpenDream dev tools](https://github.com/OpenDreamProject/vscode-opendream/releases/).
 
 ### Option 1: create a workspace
 
