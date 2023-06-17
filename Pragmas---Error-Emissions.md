@@ -135,6 +135,13 @@ A text macro (`\ref`, `\a`, `\him`, etc) was missing a required interpolated exp
 var/message = "\a vendomat" //OD2500 - This will produce a slightly malformed string
 ```
 
+## 2600 - AmbiguousResourcePath
+Resource paths are case-insensitive, even when the filesystem is not. This emission means multiple files were found that could match the resource.
+```dm
+//OD2600 - Ambiguous resource path if both the files 'resource.txt' and 'RESOURCE.txt' exist
+var/file = 'resource.txt'
+```
+
 # Stylistic Configurable Errors (3000 - 3999)
 ## 3100 - EmptyBlock
 Fires if a control-flow keyword is used without its corresponding block. Does not fire for empty functions.
