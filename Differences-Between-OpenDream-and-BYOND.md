@@ -45,7 +45,7 @@ BYOND wastes a significant percentage of each tick just sending map updates (see
 BYOND is very slow to compile large codebases like SS13 by normal compiler standards. Your mileage will vary by hardware, but our compiler generally can bring times from a minute or so down to ~10s or less. Note that subsequent compiles are even faster than the first run.
 
 ### Debugger
-OpenDream includes a debugger with support for features like breakpoints, pausing on runtimes, disassembly, and more. You can find more info [here](https://github.com/OpenDreamProject/OpenDream/wiki/Debugger). Note that using the debugger will currently build OpenDream in Debug mode, which will significantly decrease performance.
+OpenDream includes a debugger with support for features like breakpoints, pausing on runtimes, disassembly, and more. You can find more info [here](https://github.com/OpenDreamProject/OpenDream/wiki/Debugger).
 
 ### Pragmas
 The `#pragma` directive is a tool found in other languages for configuring compiler behavior, typically to change whether certain non-fatal compiler emissions will be warnings, errors, or suppressed entirely. This incredibly useful feature allows us to simultaneously maintain BYOND parity while also enabling us to implement a variety of optional lints to detect invalid or unintentional code that BYOND silently ignores. A dedicated page with more info on pragmas is available [here](https://github.com/OpenDreamProject/OpenDream/wiki/Pragmas---Error-Emissions).
