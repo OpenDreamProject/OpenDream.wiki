@@ -53,4 +53,4 @@ The `#pragma` directive is a tool found in other languages for configuring compi
 ### Proc Static Typing (Unmerged Proof-of-Concept)
 An unmerged proof-of-concept for proc static typing has been written. More details [here](https://github.com/wixoaGit/OpenDream/pull/336).
 
-UPDATE: Static typing is currently in the process of being added in https://github.com/OpenDreamProject/OpenDream/pull/1220
+UPDATE: Static typing is currently in the process of being added in https://github.com/OpenDreamProject/OpenDream/pull/1705
