@@ -227,6 +227,7 @@ A set statement has a definition which is invalid, likely because it is non-cons
 /verb/hello
  set name = "hello there"
  set desc = "You use this verb to say [WORD]!" //OD2302 - The description will be set to "hello there"
+```
 ## 2303 - InvalidOverride
 Emitted when a global proc is overridden, which BYOND silently ignores.
 ```dm
