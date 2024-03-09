@@ -289,7 +289,7 @@ var/x = 5
 switch(x)
   if(1 to 10)
     return x
-  else if(11 to 20)
+  else if(11 to 20) // OD3201, Expected "if" or "else" - "else if" is ambiguous as a switch case and may cause unintended flow
     return x*2
   else
     return null
