@@ -27,12 +27,37 @@ Errors with codes less than 1000 are **fatal**. They cannot be disabled through 
 This code is the default for errors which have yet to be assigned a proper error code. They are always fatal, and the only information available is the error message you receive upon this error occurring.
 ## 0001 - BadToken
 This code is emitted when an unexpected Token is reached.
-## 0002 - BadDirective
+## 0010 - BadDirective
 This is emitted when a directive that doesn't exist is used:
 ```dm
 #clowns disable // OD0002, directive doesn't exist
 ```
+## 0011 - BadExpression
+This is emitted when an invalid expression is reached:
+```dm
+var/foo = initial(bar()) // OD0011, Expected field or index for initial(), got proc call result
+```
+## 0012 - MissingExpression
+This is emitted when an embedded expression is expected in a string, but not found.
+## 0019 - BadLabel
+A code label could not be resolved by the compiler.
+## 0050 - InvalidReference
+A reference is being treated as a value.
+```dm
+var/meep = .. // OD0050, Attempt to use proc "..()" as value
+```
+## 0100 - BadArgument
+Emitted when a known-invalid argument is being passed to a proc.
+```dm
+/proc/foo()
+    return nameof(__TYPE__) // OD0100, Attempt to get nameof(__TYPE__) in global proc
+```
+## 0101 - InvalidArgumentKey
+Emitted when an invalid expression is used as a key for an arguments list.
+## 0102 - ArglistOnlyArgument
+**NOTE:** Reserved for a currently-unimplemented emission.
 ## 0200 - HardReservedKeyword
+**NOTE:** Currently unimplemented. This scenario currently emits "Expected end of object statement" errors.
 This code is emitted for keywords that are reserved and cannot be reasonably unreserved.
 ```dm
 var/if = 7; // OD0200 - if is hard-reserved and cannot be the name of a variable
@@ -44,6 +69,7 @@ var/y = 5;
 x = 3; // OD0404 - the variable x has yet to be defined
 ```
 ## 0405 - DanglingOverride
+**NOTE:** Currently unimplemented.
 This fires when a proc's override is defined, but not the original proc.
 ```dm
 /proc/foo() // original
@@ -62,6 +88,25 @@ This fires if you attempt to override a static, which is ill-formed in DM.
 
 ## 0418 - IAmATeaPot
 This is a reserved error for when OpenDream finally implements the HTCPC protocol.
+
+## 0500 - HardConstContext
+A non-constant is being used in a scenario that requires a constant.
+```dm
+var/const/foo = bar() // OD0500, Const var must be set to a constant
+```
+
+## 0501 - WriteToConstant
+Emitted on an attempt to override a constant.
+```dm
+var/const/foo = 5
+foo = 6 // OD0501, Cannot write to const var
+```
+
+## 0900 - InvalidInclusion
+Emitted when anything other than a constant path is passed to `#include`
+```dm
+#include 1234 // OD0900, "1234" is not a valid include path
+```
 
 # Preprocessor Configurable Errors (1000 - 1999)
 
