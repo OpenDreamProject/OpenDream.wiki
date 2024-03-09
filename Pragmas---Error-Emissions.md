@@ -194,15 +194,6 @@ A built-in proc is coercing an invalid argument type to a fallback value and pro
 sin("foo") // OD2208, Invalid value treated as 0, sin(0) will always be 0
 ```
 ## 2300 - MalformedRange
-A range (such as within the case statement of a switch block) is malformed, featuring perhaps-unintended `null`s, which will be coerced to 0.
-```dm
-/proc/foo()
- var/x = 0
- switch(x)
-  if(null to 22) // OD2300 - Range is malformed, will end up being equivalent 0 to 22
-   CRASH("I happen!");
-```
-## 2300 - MalformedRange
 A range (such as within the case statement of a switch block) contains a `null` value, which is constant but still coerced to zero and may produce unexpected results.
 ```dm
 /proc/example()
