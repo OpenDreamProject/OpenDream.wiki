@@ -109,13 +109,42 @@ Emitted when anything other than a constant path is passed to `#include`
 ```
 
 # Preprocessor Configurable Errors (1000 - 1999)
+## 1000 - FileAlreadyIncluded
+Emitted when the same path is included multiple times.
+```dm
+#include "foo.dm"
+#include "foo.dm" // OD1000, File "foo.dm" was already included
+```
+## 1001 - MissingIncludedFile
+A file path passed to `#include` could not be found.
+```dm
+#include "awjeghjoiseg" // OD1001, Could not find included file "awjeghjoiseg"
+```
+## 1100 - MisplacedDirective
+A preprocessor directive is being used in an invalid context.
+```dm
+var/foo = 5 #warn Foo is 5 // OD1001, There can only be whitespace before a preprocessor directive
+```
+## 1101 - UndefineMissingDirective
+Emitted when `#undef` is declared for a non-existent `#define`.
+## 1150 - DefinedMissingParen
+**Note:** This probably needs to be changed to an always-fatal error code.
+Emitted when `defined(FOO` is missing a closing parenthesis.
+## 1200 - ErrorDirective
+Emitted by `#error` directives. This pragma can be used to reduce the directives to warnings or disable them entirely.
+## 1201 - WarningDirective
+Emitted by `#warn` directives. This pragma can be used to elevate the directives to errors or disable them entirely.
+## 1300 - MiscapitalizedDirective
+Enforces the case-sensitivity of preprocessor directives.
+```dm
+#DEFINE FOO 1 // OD1300, #DEFINE is not a valid macro keyword. Did you mean '#define'?
+```
 
 # Compiler Configurable Errors (2000 - 2999)
 ## 2000 - SoftReservedKeyword
-For keywords that SHOULD be reserved, but don't have to be. 'null' and 'defined', for instance.
+For keywords that SHOULD be reserved, but aren't in every context. 'null' and 'defined', for instance.
 ```dm
-/proc/foo(null, defined, foobar) // OD2000 - null and defined are soft-reserved and shouldn't be used here. This is valid DM, though.
- return null; // Who knows what the heck this returns
+var/null = 5 // OD2000, 'null' is not a valid variable name
 ```
 ## 2100 - DuplicateVariable
 The same variable is defined several times.
@@ -123,11 +152,19 @@ The same variable is defined several times.
 var/x = 3;
 var/x = 5; // OD2100 - x is already defined!
 ```
+## 2101 - DuplicateProcDefinition
+The same proc is defined several times.
+```dm
+/proc/foo()
+    return
+/proc/foo() // OD2101, Global proc foo() is already defined
+    return
+```
 
 ## 2200 - TooManyArguments
 Too many arguments are passed to a native proc. Usually a compiletime or runtime in BYOND.
 ```dm
-var/x = sin(5,3,2,1) // OD2200 - Too many args! Agh!
+var/x = sin(5,3,2,1) // OD2200 - Too many arguments
 ```
 
 ## 2205 - PointlessParentCall
@@ -146,7 +183,16 @@ A call to a builtin proc doesn't actually do anything, or does something you may
  O.x = 22
  var/x = initial(O.x) // OD2206 - Calling initial on a static returns its current value; x becomes 22 here.
 ```
-
+## 2207 - SuspiciousMatrixCall
+A variant of `BadArgument` for `matrix()` specifically.
+```dm
+var/foo = matrix(a, b, c, d, e) // OD2207 - Calling matrix() with 5 arguments will always error when called at runtime
+```
+## 2208 - FallbackBuiltinArgument
+A built-in proc is coercing an invalid argument type to a fallback value and producing a potentially-unexpected result.
+```dm
+sin("foo") // OD2208, Invalid value treated as 0, sin(0) will always be 0
+```
 ## 2300 - MalformedRange
 A range (such as within the case statement of a switch block) is malformed, featuring perhaps-unintended `null`s, which will be coerced to 0.
 ```dm
@@ -155,6 +201,15 @@ A range (such as within the case statement of a switch block) is malformed, feat
  switch(x)
   if(null to 22) // OD2300 - Range is malformed, will end up being equivalent 0 to 22
    CRASH("I happen!");
+```
+## 2300 - MalformedRange
+A range (such as within the case statement of a switch block) contains a `null` value, which is constant but still coerced to zero and may produce unexpected results.
+```dm
+/proc/example()
+ var/x = 5
+ switch(x)
+  if(null to 10) // OD2300 - Malformed range, lower bound is coerced from null to 0
+   return x // x is returned
 ```
 ## 2301 - InvalidRange
 A range (such as within the case statement of a switch block) is invalid, as it features non-constant values, or strings. If not an error, strings and other non-numeric objects will be transmuted into zeroes. Most of these cases do actually compile in BYOND, so this is a non-fatal error.
@@ -172,8 +227,19 @@ A set statement has a definition which is invalid, likely because it is non-cons
 /verb/hello
  set name = "hello there"
  set desc = "You use this verb to say [WORD]!" //OD2302 - The description will be set to "hello there"
+## 2303 - InvalidOverride
+Emitted when a global proc is overridden, which BYOND silently ignores.
+```dm
+/proc/foo()
+    return 1
+/foo() // OD2303, Global procs cannot be overridden - 'foo()' override will be ignored
+    return 0
+/proc/main()
+    world.log << foo() // returns 1
 ```
-
+## 2401 - DanglingVarType
+**Note:** Not currently implemented. 
+For types inferred by a particular var definition and nowhere else, that ends up not existing (not forced-fatal because BYOND doesn't always error)
 ## 2500 - MissingInterpolatedExpression
 A text macro (`\ref`, `\a`, `\him`, etc) was missing a required interpolated expression.
 ```dm
@@ -183,16 +249,67 @@ var/message = "\a vendomat" //OD2500 - This will produce a slightly malformed st
 ## 2600 - AmbiguousResourcePath
 Resource paths are case-insensitive, even when the filesystem is not. This emission means multiple files were found that could match the resource.
 ```dm
-//OD2600 - Ambiguous resource path if both the files 'resource.txt' and 'RESOURCE.txt' exist
-var/file = 'resource.txt'
+var/file = 'resource.txt' // OD2600 - Ambiguous resource path if both the files 'resource.txt' and 'RESOURCE.txt' exist
 ```
 
 # Stylistic Configurable Errors (3000 - 3999)
 ## 3100 - EmptyBlock
-Fires if a control-flow keyword is used without its corresponding block. Does not fire for empty functions.
+Fires if a control-flow keyword is used without its corresponding block. Does not fire for empty functions. Can be suppressed with `;` 
 ```dm
 /proc/test()
  if(TRUE) // OD3100 - Empty block detected
+ else if(TRUE)
+  ; // A null statement. Not considered an empty block.
  else
   CRASH("The concept of truth has failed")
+```
+## 3101 - EmptyProc
+Fires if a proc declaration is entirely empty, and encourages the addition of an explicit `return` statement.
+```dm
+/proc/foo() // OD3101, Empty proc detected - add an explicit "return" statement
+```
+## 3200 - UnsafeClientAccess
+Emitted when `client` is accessed with `.` instead of `?.`. Intended to enforce continuous null-checking of clients.
+**Note:** This is a naive lint, and does not consider if the client has already been null-checked (see example code below).
+```dm
+/proc/foo(var/client/client)
+  if(client.foo()) // OD3200, Unsafe "client" access. Use the "?." operator instead
+    return
+  else if(client?.foo()) // Does not emit
+    return
+  else if(client != null && client.foo()) // OD3200, Unsafe "client" access. Use the "?." operator instead
+    // This lint is too simple and will still emit even though we explicitly checked that client is not null
+    return
+```
+## 3201 - SuspiciousSwitchCase
+Emits when `else if()` is used as a `switch()` case, as BYOND treats this as follows:
+```dm
+// This is the code you wrote:
+var/x = 5
+switch(x)
+  if(1 to 10)
+    return x
+  else if(11 to 20)
+    return x*2
+  else
+    return null
+
+// This is how BYOND interprets it:
+var/x = 5
+switch(x)
+  if(1 to 10)
+    return x
+  else 
+    if(11 to 20)
+      return x*2
+    else
+      return null
+```
+**Note:** This is a naive lint and will always emit for `else if()` cases, even in scenarios when the specific logic of the `switch()` does not result in unexpected behavior.
+## 3202 - AssignmentInConditional
+Emitted when `=` is used in an `if()` statement rather than `==`
+```dm
+var/x = 5
+if (x = 2) // OD3202, Assignment in conditional
+  return x // 2
 ```
