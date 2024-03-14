@@ -193,6 +193,12 @@ A built-in proc is coercing an invalid argument type to a fallback value and pro
 ```dm
 sin("foo") // OD2208, Invalid value treated as 0, sin(0) will always be 0
 ```
+## 2209 - PointlessScopeOperator 
+Emits when the `::` scope operator, when used on a proc path, will return null. This occurs for any identifier other than `name`.
+```dm
+world.log << (/datum/proc/foo::name) // prints "foo"
+world.log << (/datum/proc/foo::desc) // OD2209 - scope operator returns null on proc variables other than "name"
+```
 ## 2300 - MalformedRange
 A range (such as within the case statement of a switch block) contains a `null` value, which is constant but still coerced to zero and may produce unexpected results.
 ```dm
