@@ -41,6 +41,8 @@ OpenDream targets 64-bit operating systems, enabling developers to completely ig
 ### Multi-threaded Map Updates
 BYOND wastes a significant percentage of each tick just sending map updates (see `world.map_cpu`). Robust Toolbox's PVS is multithreaded and largely won't have any detrimental effects on other game processing.
 
+**Update:** As of BYOND 515, `SendMaps()` is now multi-threaded in BYOND as well.
+
 ### Faster Compile Times
 BYOND is very slow to compile large codebases like SS13 by normal compiler standards. Your mileage will vary by hardware, but our compiler generally can bring times from a minute or so down to ~10s or less. Note that subsequent compiles are even faster than the first run.
 
