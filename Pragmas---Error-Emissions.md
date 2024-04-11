@@ -39,6 +39,23 @@ var/foo = initial(bar()) // OD0011, Expected field or index for initial(), got p
 ```
 ## 0012 - MissingExpression
 This is emitted when an embedded expression is expected in a string, but not found.
+## 0013 - InvalidArgumentCount
+A builtin proc was given an invalid amount of arguments.
+```dm
+length(item1, item2) // OD0013, length() takes 1 argument
+```
+## 0014 - InvalidVarDefinition
+A var definition is incomplete or otherwise invalid.
+```dm
+var/ // OD0014, Expected a var declaration
+```
+## 0015 - MissingBody
+A code structure that requires a body does not have one.
+```dm
+// OD0015, do-while requires a non-empty block
+do
+while (TRUE)
+```
 ## 0019 - BadLabel
 A code label could not be resolved by the compiler.
 ## 0050 - InvalidReference
@@ -46,6 +63,7 @@ A reference is being treated as a value.
 ```dm
 var/meep = .. // OD0050, Attempt to use proc "..()" as value
 ```
+
 ## 0100 - BadArgument
 Emitted when a known-invalid argument is being passed to a proc.
 ```dm
@@ -120,6 +138,14 @@ A file path passed to `#include` could not be found.
 ```dm
 #include "awjeghjoiseg" // OD1001, Could not find included file "awjeghjoiseg"
 ```
+## 1002 - InvalidWarningCode
+A pragma referenced an error/warning code that does not exist.
+
+**It is not recommended to elevate this to an error currently as OD's pragmas are constantly changing and doing so makes it harder for us to test against your code.**
+
+```dm
+#pragma foo error // OD1002, Warning 'foo' does not exist
+```
 ## 1100 - MisplacedDirective
 A preprocessor directive is being used in an invalid context.
 ```dm
@@ -159,12 +185,6 @@ The same proc is defined several times.
     return
 /proc/foo() // OD2101, Global proc foo() is already defined
     return
-```
-
-## 2200 - TooManyArguments
-Too many arguments are passed to a native proc. Usually a compiletime or runtime in BYOND.
-```dm
-var/x = sin(5,3,2,1) // OD2200 - Too many arguments
 ```
 
 ## 2205 - PointlessParentCall
