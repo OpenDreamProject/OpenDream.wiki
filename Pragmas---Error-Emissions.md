@@ -331,3 +331,8 @@ var/x = 5
 if (x = 2) // OD3202, Assignment in conditional
   return x // 2
 ```
+## 3203 - PickWeightedSyntax
+Emitted when using the weighted form of `pick()`
+```dm
+pick(10;"A", 40;"B") // OD3203, Use of weighted pick() syntax
+```
