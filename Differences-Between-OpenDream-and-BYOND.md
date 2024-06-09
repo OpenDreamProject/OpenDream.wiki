@@ -54,3 +54,6 @@ The `#pragma` directive is a tool found in other languages for configuring compi
 
 ### Type System
 The compiler is currently capable of enforcing the types of vars and procs, though this is still under active development and not production-ready.
+
+### Hot Reloading
+Using either the server command `hotreloadinterface` or calling the DM function `/world.ODHotReloadInterface()` the main DMF interface file can be hot reloaded and an update sent to all connected clients. 
