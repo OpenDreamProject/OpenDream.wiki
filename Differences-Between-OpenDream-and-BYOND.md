@@ -56,4 +56,7 @@ The `#pragma` directive is a tool found in other languages for configuring compi
 The compiler is currently capable of enforcing the types of vars and procs, though this is still under active development and not production-ready.
 
 ### Hot Reloading
-Using either the server command `hotreloadinterface` or calling the DM function `/world.ODHotReloadInterface()` the main DMF interface file can be hot reloaded and an update sent to all connected clients. 
+#### Resources
+Using either the server command `hotreloadresource <file path>` or calling the DM function `/world.ODHotReloadResource(file_path)` a resource (DMI or sound files) can be reloaded from disk and sent to all clients who have the old version. This allows developers to try multiple sprites or sounds without needing to recompile every time.
+#### Interface
+Using either the server command `hotreloadinterface` or calling the DM function `/world.ODHotReloadInterface()` the main DMF interface file can be hot reloaded and an update sent to all connected clients. This enables developers to make changes to the interface and see the results without need to recompile every time.
