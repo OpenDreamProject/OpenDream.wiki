@@ -255,6 +255,12 @@ Emitted when a global proc is overridden, which BYOND silently ignores.
 /proc/main()
     world.log << foo() // returns 1
 ```
+## 2304 - InvalidIndexOperation
+Emitted attempting to index a datum, which is now a runtime error in BYOND 515.1641+
+```dm
+var/datum/foo = new
+world.log << foo["bar"] // OD2304, "Invalid index operation. datum[] index operations are not valid starting in BYOND 515.1641
+```
 ## 2401 - DanglingVarType
 **Note:** Not currently implemented. 
 For types inferred by a particular var definition and nowhere else, that ends up not existing (not forced-fatal because BYOND doesn't always error)
