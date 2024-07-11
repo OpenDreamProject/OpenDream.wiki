@@ -219,6 +219,19 @@ Emits when the `::` scope operator, when used on a proc path, will return null. 
 world.log << (/datum/proc/foo::name) // prints "foo"
 world.log << (/datum/proc/foo::desc) // OD2209 - scope operator returns null on proc variables other than "name"
 ```
+## 2210 - PointlessPositionalArgument 
+A numerical argument key was used in a proc call that made no difference.
+```dm
+// OD2210 - The argument at index 1 is a positional argument with a redundant index ("1 = value" at argument 1). This does not function like a named argument and is likely a mistake.
+// OD2210 - The argument at index 2 is a positional argument with a redundant index ("2 = value" at argument 2). This does not function like a named argument and is likely a mistake.
+// OD2210 - The argument at index 3 is a positional argument with a redundant index ("3 = value" at argument 3). This does not function like a named argument and is likely a mistake.
+severity = pickweight(
+    1 = 8,
+    2 = 5,
+    3 = 3
+)
+```
+Note that putting those arguments in any different order would have been an error.
 ## 2300 - MalformedRange
 A range (such as within the case statement of a switch block) contains a `null` value, which is constant but still coerced to zero and may produce unexpected results.
 ```dm
