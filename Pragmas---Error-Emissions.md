@@ -289,6 +289,9 @@ Resource paths are case-insensitive, even when the filesystem is not. This emiss
 var/file = 'resource.txt' // OD2600 - Ambiguous resource path if both the files 'resource.txt' and 'RESOURCE.txt' exist
 ```
 
+## 2800 - UnimplementedAccess
+Emitted when an attempt is made to use an unimplemented feature (often a proc or var)
+
 # Stylistic Configurable Errors (3000 - 3999)
 ## 3100 - EmptyBlock
 Fires if a control-flow keyword is used without its corresponding block. Does not fire for empty functions. Can be suppressed with `;` 
