@@ -19,7 +19,7 @@ This option is the one *most* DM developers will want. It is for debugging DM co
 This option allows dual DM and C# debugging and is the best option if you are developing OpenDream itself.
 
 1. Use "Open Folder" to open your DM project.
-2. Use "Add Folder to Workspace" to add your OpenDream source checkout to the workspace.
+2. Use "Add Folder to Workspace" to add your local OpenDream repository to the workspace.
 3. Optionally save the workspace.
 
 ### Option 3: configure source path
