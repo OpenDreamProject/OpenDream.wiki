@@ -1,12 +1,20 @@
-OpenDream has a [Debug Adapter Protocol](https://microsoft.github.io/debug-adapter-protocol/)-compatible debugger. The debugger currently requires Visual Studio Code and a copy of OpenDream's source code.
+OpenDream has a [Debug Adapter Protocol](https://microsoft.github.io/debug-adapter-protocol/)-compatible debugger. The debugger currently requires Visual Studio Code, and optionally a copy of OpenDream's source code if you want to develop OpenDream.
 
 ## Setup
 
 1. Install [Visual Studio Code](https://code.visualstudio.com/).
 2. Install extension [DreamMaker Language Client](https://marketplace.visualstudio.com/items?itemName=platymuus.dm-langclient).
-3. Install extension [OpenDream dev tools](https://github.com/OpenDreamProject/vscode-opendream/releases/).
+3. Install extension [OpenDream dev tools](https://marketplace.visualstudio.com/items?itemName=ss13.opendream).
 
-### Option 1: create a workspace
+### Option 1: DM only debugging (the easiest one!)
+
+This option is the one *most* DM developers will want. It is for debugging DM code only.
+
+1. Use "Open Folder" to open your DM project.
+2. Press the "Start Debugging (<kbd>F5</kbd>)" button.
+3. The extension will automatically set up everything for you and run the compiler, server, and client.
+
+### Option 2: create a workspace
 
 This option allows dual DM and C# debugging and is the best option if you are developing OpenDream itself.
 
@@ -14,14 +22,14 @@ This option allows dual DM and C# debugging and is the best option if you are de
 2. Use "Add Folder to Workspace" to add your OpenDream source checkout to the workspace.
 3. Optionally save the workspace.
 
-### Option 2: configure source path
+### Option 3: configure source path
 
-This option gives faster turnaround if you are not editing or debugging OpenDream itself.
+This option lets you compile and run a local copy of OpenDream without needing to download the binaries from Github, but does not let you debug OpenDream itself.
 
 1. In VSCode's options menu, search "Opendream: Source Path".
 2. Set it to the path to your OpenDream source checkout.
 
-### Create the task and the launch configuration
+### (Optional) Create the task and the launch configuration
 
 1. Use "Configure Task" to select "OpenDream: compile YourStation.dme" and if you like, set it as a build task.
 2. Use "Debug: Add Configuration", type "OpenDream", and hit Enter to create the launch configuration.
