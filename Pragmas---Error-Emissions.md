@@ -358,3 +358,10 @@ Emitted when using the weighted form of `pick()`
 ```dm
 pick(10;"A", 40;"B") // OD3203, Use of weighted pick() syntax
 ```
+## 3204 - AmbiguousInOrder
+The order of operations for `in` can be easy to get wrong. This emits when the LHS of `a in b` is another `a in b`
+```dm
+// OD3204, Order of operations for "in" may not be what is expected
+if ("item1" in a || "item2" in b) // This is parsed as ("item1" in (a || "item2")) in b
+    return TRUE
+```
