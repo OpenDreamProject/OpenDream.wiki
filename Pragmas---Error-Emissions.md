@@ -359,9 +359,21 @@ Emitted when using the weighted form of `pick()`
 pick(10;"A", 40;"B") // OD3203, Use of weighted pick() syntax
 ```
 ## 3204 - AmbiguousInOrder
-The order of operations for `in` can be easy to get wrong. This emits when the LHS of `a in b` is another `a in b`
+The order of operations for `in` can be easy to get wrong. This emits when the order of operations around `in` can be ambiguous.
 ```dm
-// OD3204, Order of operations for "in" may not be what is expected
-if ("item1" in a || "item2" in b) // This is parsed as ("item1" in (a || "item2")) in b
+// Parsed as ("item1" in (a || "item2")) in b
+if ("item1" in a || "item2" in b) // OD3204, Order of operations for "in" may not be what is expected. Use parentheses to be more explicit.
+    return TRUE
+
+// Parsed as "item1" in (a || b)
+if ("item1" in a || b) // OD3204, Order of operations for "in" may not be what is expected. Use parentheses to be more explicit.
+    return TRUE
+
+// This is probably what you want
+if (("item1" in a) || b)
+    return TRUE
+
+// This is fine
+if ("item1" in (a || b))
     return TRUE
 ```
