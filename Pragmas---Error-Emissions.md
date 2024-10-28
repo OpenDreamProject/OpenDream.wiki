@@ -232,6 +232,11 @@ severity = pickweight(
 )
 ```
 Note that putting those arguments in any different order would have been an error.
+## 2211 - ProcArgumentGlobal 
+Placing a slash at the beginning of a parameter will treat it as a global var definition in BYOND. It is not treated this way in OpenDream, but it is still not the preferred way to define a parameter.
+```dm
+/proc/foo(/var/mob/user) // OD2211 - Proc argument "/var/mob/user" starting with "/var/" will create a global variable. Replace with "var/mob/user"
+```
 ## 2300 - MalformedRange
 A range (such as within the case statement of a switch block) contains a `null` value, which is constant but still coerced to zero and may produce unexpected results.
 ```dm
