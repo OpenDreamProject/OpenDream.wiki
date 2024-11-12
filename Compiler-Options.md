@@ -6,3 +6,4 @@ Here is a list of optional arguments you can pass to the compiler:
 * `--skip-bad-args` - Passing an invalid arg to OpenDream will result in a compiler warning instead of a compiler error. This is to make life easier for developers, and will be removed when the compiler is more stable.
 * `--notices-enabled` - By default, OpenDream will suppress pragmas that are set to `notice`. Passing this arg un-suppresses them.
 * `--version` - Used to override the default `DM_VERSION` and `DM_BUILD`. Example usage: `--version=514.1583`
+* `--print-code-tree` - Prints the tree of types, procs, and vars assembled between parsing and compilation. This plays a major role in the order that global/static vars initialize.
