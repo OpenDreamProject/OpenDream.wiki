@@ -382,3 +382,5 @@ if (("item1" in a) || b)
 if ("item1" in (a || b))
     return TRUE
 ```
+## 3300 - RuntimeSearchOperator
+This emits when using the [runtime search operator](https://www.byond.com/docs/ref/#/operator/:) e.g. `foo:bar()` instead of `foo.bar()`.
