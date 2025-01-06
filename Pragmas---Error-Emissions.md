@@ -104,6 +104,15 @@ This fires if you attempt to override a static, which is ill-formed in DM.
  x = 6 // OD0406 - cannot override a static
 ```
 
+## 0407 - FinalOverride
+This error occurs when you attempt to override a var marked as `final` on its base type.
+```dm
+/foo
+ var/final/x = 5
+/foo/bar
+ x = 6 // OD0407 - Var "x" is final and cannot be modified
+```
+
 ## 0418 - IAmATeaPot
 This is a reserved error for when OpenDream finally implements the HTCPC protocol.
 
