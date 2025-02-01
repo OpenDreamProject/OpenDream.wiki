@@ -155,6 +155,12 @@ A pragma referenced an error/warning code that does not exist.
 ```dm
 #pragma foo error // OD1002, Warning 'foo' does not exist
 ```
+## 1003 - InvalidFileDirDefine
+There was an attempt to define a `FILE_DIR` with a directory that doesn't exist.
+
+```dm
+#define FILE_DIR "invalid/directory/" // OD1003, Folder "invalid/directory/" does not exist
+```
 ## 1100 - MisplacedDirective
 A preprocessor directive is being used in an invalid context.
 ```dm
