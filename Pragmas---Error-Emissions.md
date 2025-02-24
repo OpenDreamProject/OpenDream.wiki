@@ -187,6 +187,13 @@ For keywords that SHOULD be reserved, but aren't in every context. 'null' and 'd
 ```dm
 var/null = 5 // OD2000, 'null' is not a valid variable name
 ```
+## 2001 - ScopeOperandNamedType
+The variable being used for the `::` operator is ambiguous.
+```dm
+/datum/proc/foo()
+    var/type = 123
+    return type::abc // OD2001, Using scope operator :: on a variable named "type" or "parent_type" is ambiguous. Consider changing the variable name from "type".
+```
 ## 2100 - DuplicateVariable
 The same variable is defined several times.
 ```dm
