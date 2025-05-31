@@ -15,10 +15,9 @@ To view the profiling data, connect the Tracy client. As the profiling runs, thi
 2. The string graph shows the amount of memory allocated to storing strings (DreamValues containing string data)
 3. The `/datum` graph shows the *maximum* amount of memory that could be used by all currently used `/datum`s. Note that the amount of memory *actually* allocated may be less if the `/datum`'s vars are kept as default values.
 4. The `/list` contents graph shows the amount of memory allocated by lists. Note that where a list contains a string or `/datum` entry, that allocation is *also* shown in the string and `/datum` graphs respectively.
-5. The `/list` instance graph shows the number of lists that exist - this is actually a unitless quantity, though Tracy shows it as bytes due to a limitation of the Tracy API. 
+5. The `/list` instance graph shows the number of lists that exist - this is actually a unit-less quantity, though Tracy shows it as bytes due to a limitation of the Tracy API. 
 
-The flame graph will show each server tick and how much time was spent in each DM proc, as well as the time allocated to sending map updates and disk IO.
- 
+The flame graph will show each server tick and how much time was spent in each DM proc, as well as the time allocated to sending map updates and disk IO. The relevant source code and statistics are also available.
 ![image](https://github.com/user-attachments/assets/de991272-9e8e-47e5-9c55-fc10572d0f53)
 
 ## Performance implications
