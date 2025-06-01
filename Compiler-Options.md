@@ -7,3 +7,4 @@ Here is a list of optional arguments you can pass to the compiler:
 * `--notices-enabled` - By default, OpenDream will suppress pragmas that are set to `notice`. Passing this arg un-suppresses them.
 * `--version` - Used to override the default `DM_VERSION` and `DM_BUILD`. Example usage: `--version=514.1583`
 * `--print-code-tree` - Prints the tree of types, procs, and vars assembled between parsing and compilation. This plays a major role in the order that global/static vars initialize.
+* `--no-opts` - Disables most compile-time optimizations of the DM code (e.g. const-folding). Mainly for debugging.
