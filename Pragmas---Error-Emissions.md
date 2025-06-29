@@ -319,6 +319,9 @@ var/file = 'resource.txt' // OD2600 - Ambiguous resource path if both the files 
 ## 2800 - UnimplementedAccess
 Emitted when an attempt is made to use an unimplemented feature (often a proc or var). This is used primarily for development and should be suppressed by passing `--suppress-unimplemented` to the compiler instead of disabling it directly.
 
+## 2801 - UnsupportedAccess
+Emitted when an attempt is made to use a BYOND feature (often a proc or var) that OpenDream currently has no intention of supporting (e.g. hub medals). This can be suppressed by passing `--suppress-unsupported` to the compiler instead of disabling it directly.
+
 # Stylistic Configurable Errors (3000 - 3999)
 ## 3100 - EmptyBlock
 Fires if a control-flow keyword is used without its corresponding block. Does not fire for empty functions. Can be suppressed with `;` 
