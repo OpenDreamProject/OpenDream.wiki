@@ -183,7 +183,7 @@ Enforces the case-sensitivity of preprocessor directives.
 
 # Compiler Configurable Errors (2000 - 2999)
 ## 2000 - SoftReservedKeyword
-For keywords that SHOULD be reserved, but aren't in every context. 'null' and 'defined', for instance.
+For keywords that SHOULD be reserved, but aren't in every context. 'null' and 'defined', for instance. Other keywords include: `usr`, `src`, `args`, `world`, `global`, `callee`, and `caller`.
 ```dm
 var/null = 5 // OD2000, 'null' is not a valid variable name
 ```
