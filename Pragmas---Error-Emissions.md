@@ -409,3 +409,13 @@ if ("item1" in (a || b))
 ```
 ## 3300 - RuntimeSearchOperator
 This emits when using the [runtime search operator](https://www.byond.com/docs/ref/#/operator/:) e.g. `foo:bar()` instead of `foo.bar()`.
+
+# Runtime Configurable Errors (4000 - 4999)
+Error codes in this range control exception handling at runtime, rather than detecting problems at compiletime like the other pragmas. Note that this range currently only supports the `disabled` and `error` levels. Attempting to set a runtime pragma to `warn` will result in a compiletime error.
+## 4000 - ListNegativeSizeException
+Creates a runtime error when attempting to set a list to a negative size.
+```dm
+/proc/DecrementList()
+    var/list/L = list()
+    L.len-- // OD4000, Setting a list size to a negative value is invalid
+```
