@@ -14,8 +14,7 @@ For a better and more detailed look at compilers, read the free book that OpenDr
 - expression : A piece of code that evaluates to a value (e.g. `5 * 2` is a binary multiplication expression that evaluates to the constant unary expression `10`.
 - statement : Typically a var declaration or something that controls flow `(e.g. `if()` or `switch()`).
 - abstract syntax tree (AST) : A tree of expressions that constitute the grammar of the language. For example, `isnull(double_me) ? "var foo is null" : double_me * 2` is a ternary expression with branches that include the unary constant string expression `"var foo is null"` and the binary multiplication expression `double_me * 2`. The multiplication expression (`*`) has two unary branches: the `double_me` identifier and the `2` constant integer. All of these branches, linked together, form the abstract syntax tree (AST). Each of these expressions represent a node on the tree at each branching point. For a more in-depth explainer with images, see [Crafting Interpreters chapter 5](https://craftinginterpreters.com/representing-code.html#implementing-syntax-trees).
-
-
+- constant folding : A basic optimization that evaluates expressions at compile-time when their values are constant. The contrived example `var/const/foo = 5; var/bar = foo * 2` can be optimized by replacing it with the equivalent `var/const/foo = 5; var/bar = 10`.
 
 ## Step 0: Setup
 First, the user-provided [compiler options](https://github.com/OpenDreamProject/OpenDream/wiki/Compiler-Options) are parsed and any relevant warnings/errors are emitted. The args for `.dme` or `.dm` file(s) to be compiled are passed to the preprocessor.
@@ -35,7 +34,7 @@ Once all included files have had their directives lexed and parsed by `DMPreproc
 
 Although the `DMParser` is passed a complete list of all tokens, it builds the DMAST at the top level on a file-by-file basis referred to as `DMASTFile`. These are delineated in the list of all tokens by `TokenType.EndOfFile` tokens. The `DMASTFile`s are broken down into branches of inner blocks which can continue branching further. Here is an example:
 
-```swift
+```dm
 /proc/number_doubler(var/input)
     if(!isnum(input))
         return null
@@ -47,3 +46,6 @@ Although the `DMParser` is passed a complete list of all tokens, it builds the D
 The proc declaration constitutes a single inner block. It contains two blocks of its own: The `if()` statement's body and the `else` statement's body.
 
 To recap, the parser uses tokens to build the DMAST which is a tree of nodes from the highest level (a file of code) down to blocks of code down to individual constants, statements, and expressions. 
+
+### Step 4 (Deprecated): `DMASTFolder`
+`DMASTFolder` is the legacy implementation of constant folding. It operates at the DMAST level. It is in the process of being phased out and no new code should be added to it. Constant folding is now handled primarily by the peephole optimizer (see later step).
