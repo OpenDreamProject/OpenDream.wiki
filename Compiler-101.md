@@ -1,5 +1,5 @@
 ## Introduction
-This page intends to provide a high-level overview of how the OpenDream compiler parses DM, generates bytecode, and then executes it. The goal is to give new contributors a general idea of where things are and the general order of execution.
+This page intends to provide a high-level overview of how the OpenDream compiler parses DM, generates bytecode, and then executes it. The goal is to give new contributors a general idea of where things are and the basic order of execution.
 
 Since OpenDream is still heavily in development, this page does not intend to get too deep into the specific methods and variables being utilized as they are subject to change.
 
@@ -13,7 +13,7 @@ For a better and more detailed look at compilers, read the free book that OpenDr
 - parser : Converts a series of tokens into an abstract syntax tree of expressions and statements.
 - expression : A piece of code that evaluates to a value (e.g. `5 * 2` is a binary multiplication expression that evaluates to the constant unary expression `10`.
 - statement : Typically a var declaration or something that controls flow `(e.g. `if()` or `switch()`).
-- abstract syntax tree (AST) : A tree of expressions that constitute the grammar of the language. For example, `isnull(double_me) ? "var foo is null" : double_me * 2` is a ternary expression with branches that include the unary constant string expression `"var foo is null"` and the binary multiplication expression `double_me * 2`. The multiplication expression (`*`) has two unary branches: the `double_me` identifier and the `2` constant integer. All of these branches, linked together, form the abstract syntax tree (AST). For a more in-depth explainer with images, see [Crafting Interpreters chapter 5](https://craftinginterpreters.com/representing-code.html#implementing-syntax-trees).
+- abstract syntax tree (AST) : A tree of expressions that constitute the grammar of the language. For example, `isnull(double_me) ? "var foo is null" : double_me * 2` is a ternary expression with branches that include the unary constant string expression `"var foo is null"` and the binary multiplication expression `double_me * 2`. The multiplication expression (`*`) has two unary branches: the `double_me` identifier and the `2` constant integer. All of these branches, linked together, form the abstract syntax tree (AST). Each of these expressions represent a node on the tree at each branching point. For a more in-depth explainer with images, see [Crafting Interpreters chapter 5](https://craftinginterpreters.com/representing-code.html#implementing-syntax-trees).
 
 
 
@@ -31,3 +31,19 @@ Once all included files have had their directives lexed and parsed by `DMPreproc
 `DMLexer` takes a list of tokens from the preprocessor; these types usually have a `TokenType.DM_Preproc_` prefix. The lexer essentially iterates over all of the preprocessor tokens with a giant `switch()` statement. For example, a `TokenType.DM_Preproc_Punctuator` token containing the text `==` creates a new `TokenType.DM_EqualsEquals` token. This entire phase is straightforward and simple.
 
 ## Step 3: Parsing
+`DMParser` parses the tokens to build the abstract syntax tree (AST) for DM (DMAST) as a series of branching `DMASTNode` nodes. There are quite a large number of nodes covering every branch of the tree from files (`DMASTFile`) down to proc definitions (`DMASTProcDefinition`) to expressions `(e.g. `DMASTGreaterThanOrEqual`) to constant values (e.g. `DMASTConstantInteger`). 
+
+Although the `DMParser` is passed a complete list of all tokens, it builds the DMAST at the top level on a file-by-file basis referred to as `DMASTFile`. These are delineated in the list of all tokens by `TokenType.EndOfFile` tokens. The `DMASTFile`s are broken down into branches of inner blocks which can continue branching further. Here is an example:
+
+```swift
+/proc/number_doubler(var/input)
+    if(!isnum(input))
+        return null
+    else
+        input *= 2
+        return input
+```
+
+The proc declaration constitutes a single inner block. It contains two blocks of its own: The `if()` statement's body and the `else` statement's body.
+
+To recap, the parser uses tokens to build the DMAST which is a tree of nodes from the highest level (a file of code) down to blocks of code down to individual constants, statements, and expressions. 
