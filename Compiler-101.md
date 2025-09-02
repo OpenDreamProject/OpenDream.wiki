@@ -51,7 +51,7 @@ The proc declaration constitutes a single inner block. It contains two blocks of
 To recap, the parser uses tokens to build the DMAST which is a tree of nodes from the highest level (a file of code) down to blocks of code down to individual constants, statements, and expressions. 
 
 ### Step 4 (Deprecated): `DMASTFolder`
-`DMASTFolder` is the legacy implementation of constant folding. It operates at the DMAST level. It is in the process of being phased out and no new code should be added to it. Constant folding is now handled primarily by the peephole optimizer (see later step).
+`DMASTFolder` is the legacy implementation of constant folding. It operates at the DMAST level. It is in the process of being phased out and no new code should be added to it. Constant folding is now handled primarily by the peephole optimizer (see later Bytecode Optimization step).
 
 ### Step 5: Code Tree
 `DMCodeTreeBuilder` uses the DMAST to perform several important steps:
