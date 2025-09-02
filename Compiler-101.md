@@ -1,5 +1,5 @@
 ## Introduction
-This page intends to provide a high-level overview of how the OpenDream compiler parses DM, generates bytecode, and then executes it. The goal is to give new contributors a general idea of where things are and the basic order of execution.
+This page intends to provide a high-level overview of how the OpenDream compiler parses DM and generates bytecode. The goal is to give new contributors a general idea of where things are and the basic order of execution.
 
 Since OpenDream is still heavily in development, this page does not intend to get too deep into the specific C# methods and variables being utilized as they are subject to change.
 
