@@ -68,3 +68,15 @@ The compiler converts `.dmm` map files to JSON for inclusion in the final byteco
 The results of compilation are saved to a single JSON bytecode file. To do this, each compiled `DMObject` and `DMProc` need to be converted to a JSON representation; these are `DreamTypeJson` and `ProcDefinitionJson`, respectively. The JSON also stores the converted maps, interface files, miscellaneous metadata, and other things that won't be discussed here.
 
 Finally, if there were no compilation errors along the way, the compiler will be successfully finished.
+
+### Summary
+In conclusion, compilation can be summarized as the following steps (numbers do not match the aforementioned step numbers):
+1. Preprocessor lexing to make rough imprecise tokens
+2. Preprocessor parsing to handle macros
+3. DM lexing to produce precise tokens
+4. DM parsing to produce statements and expressions
+5. DMAST generation
+6. (Deprecated) DMASTFolder
+7. Code tree construction (BYOND object tree, init procs, proc compilation)
+8. Map conversion
+9. JSON representation,
