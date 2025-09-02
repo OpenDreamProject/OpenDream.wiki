@@ -65,4 +65,6 @@ At this point, DM code compilation is essentially finished. The remaining steps 
 The compiler converts `.dmm` map files to JSON for inclusion in the final bytecode file. This includes its own preprocessing, lexing, parsing, and JSON conversion. The individual steps are mostly comparable to their DM equivalent, just being performed again on maps.
 
 ### Step 7: JSON Representation
+The results of compilation are saved to a single JSON bytecode file. To do this, each compiled `DMObject` and `DMProc` need to be converted to a JSON representation; these are `DreamTypeJson` and `ProcDefinitionJson`, respectively. The JSON also stores the converted maps, interface files, miscellaneous metadata, and other things that won't be discussed here.
 
+Finally, if there were no compilation errors along the way, the compiler will be successfully finished.
