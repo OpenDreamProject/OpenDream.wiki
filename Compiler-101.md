@@ -23,7 +23,7 @@ For a better and more detailed look at compilers, read the free book that OpenDr
 First, the user-provided [compiler options](https://github.com/OpenDreamProject/OpenDream/wiki/Compiler-Options) are parsed and any relevant warnings/errors are emitted. The args for `.dme` or `.dm` file(s) to be compiled are passed to the preprocessor.
 
 ## Step 1: Preprocessing
-Preprocessing is the first step of compiling DM code. `DMPreprocessor` handles any `#define` macros that were provided as compiler options then begins preprocessing files specified in `#include` statements. One file at a time, `DMPreprocessorLexer` takes the raw text of the file and roughly tokenizes it just enough for the preprocessor's needs. These tokens are less precise and some simply store text that are later lexed into more-specific tokens (see Step 2). 
+Preprocessing is the first step of compiling DM code. `DMPreprocessor` handles any `#define` macros that were provided as compiler options then begins preprocessing files specified in `#include` statements. One file at a time, `DMPreprocessorLexer` takes the raw text of the file and roughly tokenizes it just enough for the preprocessor's needs. These tokens are imprecise and some simply store text that are later lexed into more-specific tokens (see Step 2). 
 
 `DMPreprocessor` then enumerates these tokens and handles any directives such as `#if`. This involves taking the list of tokens on that line of code and passing them to `DMPreprocessorParser` for parsing and evaluation. `DMPreprocessorParser` exists separately from the main `DMParser` due to the preprocessor's different behaviors and simplicity.
 
