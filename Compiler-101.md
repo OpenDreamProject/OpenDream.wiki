@@ -8,6 +8,9 @@ This page expects the reader to have an existing comprehension of DM at an inter
 For a better and more detailed look at compilers, read the free book that OpenDream was initially based on: [Crafting Interpreters](https://craftinginterpreters.com/contents.html)
 
 ## Definitions
+- compiler : Takes a source code file and turns it into bytecode instructions that will be executed at runtime by the interpreter. (Note: Compilers come in many shapes and flavors; this definition refers specifically to OpenDream as a bytecode compiler).
+- interpreter : Runs a compiled program by reading the bytecode file and executing its opcode instructions. (Note: Again, this definition is specific to OpenDream and interpreters come in many flavors).
+- opcode : A bytecode instruction written by the compiler and executed by the interpreter (e.g. `DreamProcOpcode.Multiply`).
 - token : A collection of characters and/or punctuation that convey meaningful info (e.g. the text `else` becomes a single `Token` of type `TokenType.DM_Else`).
 - lexer : Takes raw text and converts it to tokens.
 - parser : Converts a series of tokens into an abstract syntax tree of expressions and statements.
@@ -49,3 +52,13 @@ To recap, the parser uses tokens to build the DMAST which is a tree of nodes fro
 
 ### Step 4 (Deprecated): `DMASTFolder`
 `DMASTFolder` is the legacy implementation of constant folding. It operates at the DMAST level. It is in the process of being phased out and no new code should be added to it. Constant folding is now handled primarily by the peephole optimizer (see later step).
+
+### Step 5: Code Tree
+`DMCodeTreeBuilder` uses the DMAST to perform several important steps:
+- Step 5.1: Build an equivalent to BYOND's object tree of types, vars, and procs.
+- Step 5.2: For each type's `DMObject`, build its initialization proc. This initializes any non-constant variables on the type when the object is created.
+- Step 5.3: Compile all procs. Each `DMProc` creates a `DMProcBuilder` which processes the proc's arguments and all of the `DMASTProcStatement`s in the proc body. The end result of proc compilation is `DreamProcOpcode` writing.
+
+At this point, DM code compilation is essentially finished. The remaining steps cover `.dmm` map handling, bytecode optimization, JSON emission, etc.
+
+### Step 6: Map Conversion
