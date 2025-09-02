@@ -85,14 +85,12 @@ The results of compilation are saved to a single JSON bytecode file. To do this,
 Finally, if there were no compilation errors along the way, the compiler will be successfully finished and we will be left with the compiled JSON file that can be executed by the interpreter.
 
 ### Summary
-In conclusion, compilation can be summarized as the following steps (numbers do not match the aforementioned step numbers):
-1. Preprocessor lexing to make rough imprecise tokens
-2. Preprocessor parsing to handle macros
-3. DM lexing to produce precise tokens
-4. DM parsing to produce statements and expressions
-5. DMAST generation
-6. (Deprecated) DMASTFolder
-7. Code tree construction (BYOND object tree, init procs, proc compilation)
-8. Map conversion
-9. Bytecode optimization
-10. JSON representation
+In conclusion, compilation can be summarized as the following steps:
+1. Preprocessor lexing to make rough imprecise tokens and parsing to handle macros
+2. DM lexing to produce precise tokens
+3. DM parsing to build the DMAST and create statements and expressions
+4. (Deprecated) DMASTFolder
+5. Code tree construction (BYOND object tree, init procs, proc compilation)
+6. Map conversion
+7. Bytecode optimization
+8. JSON representation
