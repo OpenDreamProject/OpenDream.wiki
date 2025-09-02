@@ -33,7 +33,7 @@ Once all included files have had their directives lexed and parsed by `DMPreproc
 `DMLexer` takes a list of tokens from the preprocessor; these types usually have a `TokenType.DM_Preproc_` prefix. The lexer essentially iterates over all of the preprocessor tokens with a giant `switch()` statement. For example, a `TokenType.DM_Preproc_Punctuator` token containing the text `==` creates a new `TokenType.DM_EqualsEquals` token. This entire phase is straightforward and simple.
 
 ## Step 3: Parsing
-`DMParser` parses the tokens to build the abstract syntax tree (AST) for DM (DMAST) as a series of branching `DMASTNode` nodes. There are quite a large number of nodes covering every branch of the tree from files (`DMASTFile`) down to proc definitions (`DMASTProcDefinition`) to expressions `(e.g. `DMASTGreaterThanOrEqual`) to constant values (e.g. `DMASTConstantInteger`). 
+`DMParser` parses the tokens to build the abstract syntax tree (AST) for DM (DMAST) as a series of branching `DMASTNode` nodes. There are quite a large number of nodes covering every branch of the tree from files (`DMASTFile`) down to proc definitions (`DMASTProcDefinition`) to expressions (e.g. `DMASTGreaterThanOrEqual`) to constant values (e.g. `DMASTConstantInteger`). 
 
 Although the `DMParser` is passed a complete list of all tokens, it builds the DMAST at the top level on a file-by-file basis referred to as `DMASTFile`. These are delineated in the list of all tokens by `TokenType.EndOfFile` tokens. The `DMASTFile`s are broken down into branches of inner blocks which can continue branching further. Here is an example:
 
