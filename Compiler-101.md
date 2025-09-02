@@ -57,14 +57,27 @@ To recap, the parser uses tokens to build the DMAST which is a tree of nodes fro
 `DMCodeTreeBuilder` uses the DMAST to perform several important steps:
 - Step 5.1: Build an equivalent to BYOND's object tree of types, vars, and procs.
 - Step 5.2: For each type's `DMObject`, build its initialization proc. This initializes any non-constant variables on the type when the object is created.
-- Step 5.3: Compile all procs. Each `DMProc` creates a `DMProcBuilder` which processes the proc's arguments and all of the `DMASTProcStatement`s in the proc body. The end result of proc compilation is `DreamProcOpcode` writing.
+- Step 5.3: Compile all procs. Each `DMProc` creates a `DMProcBuilder` which processes the proc's arguments and all of the `DMASTProcStatement`s in the proc body. The end result of proc compilation is writing `IAnnotatedBytecode` which consists of `DreamProcOpcode` instructions, data, and other info used for bytecode optimization.
 
 At this point, DM code compilation is essentially finished. The remaining steps cover `.dmm` map handling, bytecode optimization, JSON emission, etc.
 
 ### Step 6: Map Conversion
 The compiler converts `.dmm` map files to JSON for inclusion in the final bytecode file. This includes its own preprocessing, lexing, parsing, and JSON conversion. The individual steps are mostly comparable to their DM equivalent, just being performed again on maps.
 
-### Step 7: JSON Representation
+### Step 7: Bytecode Optimization
+The bytecode optimizer takes in a list of the `IAnnotatedBytecode` and performs several optimization passes:
+- Code labels that are not referenced are removed.
+- Code labels that flow directly into other labels are merged and their references are updated.
+- `Jump` instructions that jump to the next immediate position in the bytecode (effectively a no-op) are removed.
+
+The bytecode undergoes further optimization passes in the peephole optimizer. The peephole optimizer looks for certain patterns of instructions in the bytecode and attempts to simplify/merge them to reduce instruction overhead at runtime. For example, a proc that ends with `return 5` would have the opcodes `PushFloat 5` and `Return`. These are merged into a single `ReturnFloat 5` instruction. These simple optimizations reduce the number of instructions in the bytecode file by several tens of thousands. The peephole optimizer also handles constant folding.
+
+Here are the peephole optimizer passes:
+- `PeepholeOptimization` : Most of the peephole optimizations and constant folding.
+- `BytecodeCompactor`    : Most of the `N` variants of opcodes. For example, several `PushFloat` opcodes in a sequence can be merged into one `PushNFloats` instruction with a list of `N` floats.
+- `ListCompactor`        : Merges `PushN` opcodes with `CreateList` opcodes to reduce list creation overhead.
+
+### Step 8: JSON Representation
 The results of compilation are saved to a single JSON bytecode file. To do this, each compiled `DMObject` and `DMProc` need to be converted to a JSON representation; these are `DreamTypeJson` and `ProcDefinitionJson`, respectively. The JSON also stores the converted maps, interface files, miscellaneous metadata, and other things that won't be discussed here.
 
 Finally, if there were no compilation errors along the way, the compiler will be successfully finished.
@@ -79,4 +92,5 @@ In conclusion, compilation can be summarized as the following steps (numbers do 
 6. (Deprecated) DMASTFolder
 7. Code tree construction (BYOND object tree, init procs, proc compilation)
 8. Map conversion
-9. JSON representation,
+9. Bytecode optimization
+10. JSON representation
