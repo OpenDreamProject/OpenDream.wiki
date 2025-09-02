@@ -5,7 +5,8 @@ Below are all of the pages, grouped by category.
 
 ### Compiler
 Pages related to the DM compiler, specifically.
-* [[Compiler Options]] - The various arguments you can pass to the compiler
+* [[Compiler 101]] - A high-level overview of how OpenDream's compiler works.
+* [[Compiler Options]] - The various arguments you can pass to the compiler.
 * [Pragmas](https://github.com/OpenDreamProject/OpenDream/wiki/Pragmas---Error-Emissions) - Tons of info on OpenDream's pragmas, which can be configured to control how OpenDream treats various errors/warnings.
 
 ### General
