@@ -46,7 +46,7 @@ The top-level `DMASTFile` node is broken down into branches of inner blocks whic
         return input
 ```
 
-The proc declaration constitutes a single inner block. It contains two blocks of its own: The `if()` statement's body and the `else` statement's body.
+The proc declaration constitutes a single inner block. It contains two blocks of its own: The `if()` statement's body and the `else` statement's body. The `if()` and `else` blocks are broken down further into nodes for the `return` statements and multiplication expression.
 
 To recap, the parser uses tokens to build the DMAST which is a tree of nodes from the highest level (a file of code) down to blocks of code down to individual constants, statements, and expressions. 
 
