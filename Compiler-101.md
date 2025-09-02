@@ -1,9 +1,9 @@
 ## Introduction
 This page intends to provide a high-level overview of how the OpenDream compiler parses DM, generates bytecode, and then executes it. The goal is to give new contributors a general idea of where things are and the basic order of execution.
 
-Since OpenDream is still heavily in development, this page does not intend to get too deep into the specific methods and variables being utilized as they are subject to change.
+Since OpenDream is still heavily in development, this page does not intend to get too deep into the specific C# methods and variables being utilized as they are subject to change.
 
-This page expects the reader to have an existing comprehension of DM at an intermediate level or higher. It will not explain DM concepts such as `#define` macros.
+This page expects the reader to have an existing comprehension of DM at an intermediate level. It is not a DM tutorial and will not explain DM concepts such as `#define` macros.
 
 For a better and more detailed look at compilers, read the free book that OpenDream was initially based on: [Crafting Interpreters](https://craftinginterpreters.com/contents.html)
 
@@ -62,3 +62,7 @@ To recap, the parser uses tokens to build the DMAST which is a tree of nodes fro
 At this point, DM code compilation is essentially finished. The remaining steps cover `.dmm` map handling, bytecode optimization, JSON emission, etc.
 
 ### Step 6: Map Conversion
+The compiler converts `.dmm` map files to JSON for inclusion in the final bytecode file. This includes its own preprocessing, lexing, parsing, and JSON conversion. The individual steps are mostly comparable to their DM equivalent, just being performed again on maps.
+
+### Step 7: JSON Representation
+
