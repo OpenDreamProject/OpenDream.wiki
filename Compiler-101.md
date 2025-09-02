@@ -77,6 +77,8 @@ Here are the peephole optimizer passes:
 - `BytecodeCompactor`    : Most of the `N` variants of opcodes. For example, several `PushFloat` opcodes in a sequence can be merged into one `PushNFloats` instruction with a list of `N` floats.
 - `ListCompactor`        : Merges `PushN` opcodes with `CreateList` opcodes to reduce list creation overhead.
 
+All of these optimizations are performed in-place on the list of annotated bytecode; we don't need to convert anything nor construct anything new.
+
 ### Step 8: JSON Representation
 The results of compilation are saved to a single JSON bytecode file. To do this, each compiled `DMObject` and `DMProc` need to be converted to a JSON representation; these are `DreamTypeJson` and `ProcDefinitionJson`, respectively. The JSON also stores the converted maps, interface files, miscellaneous metadata, and other things that won't be discussed here.
 
