@@ -43,7 +43,7 @@ Generally speaking, you want to be writing unit tests unless you depend on featu
 
 ## Running Tests
 ### With a GUI
-Your IDE or text editor (e.g. Rider, Visual Studio, or VSCode) has the ability to run all or specific tests through a GUI. Refer to your application's documentation for how to do that.
+Your IDE or text editor (e.g. Rider, Visual Studio, or VSCode) has the ability to run all or specific tests through a GUI. Refer to your application's documentation for how to do that. Unit tests are in `Content.Tests` while integration tests are in `Content.IntegrationTests`. Note that the testing framework automatically detects all of the DM files to test, therefore you may not initially see all of the individual tests listed until after the first run.
 
 ### With the Terminal
 - Running `dotnet test` will run all tests including Robust Toolbox's (not advised)
