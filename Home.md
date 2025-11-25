@@ -14,3 +14,4 @@ Anything without a dedicated category.
 * [[Differences Between OpenDream and BYOND]] - Some things in OpenDream are not identical to BYOND.
 * [[Debugger]] - Everything you need to know in order to use OpenDream's DM debugger.
 * [[Profiling]] - Instructions and explanations of OpenDream's built-in Tracy profiling.
+* [[Automated Testing & Code Coverage]] - Everything you need to know about OpenDream's automated testing and code coverage.
