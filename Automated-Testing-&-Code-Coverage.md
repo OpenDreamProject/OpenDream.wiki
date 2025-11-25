@@ -48,7 +48,7 @@ Your IDE or text editor (e.g. Rider, Visual Studio, or VSCode) has the ability t
 Note that DM tests are detected automatically by the testing framework, therefore you may not initially see all of the individual tests listed until after the first run.
 
 ### With the Terminal
-- Running `dotnet test` will run all tests including Robust Toolbox's (not advised)
+- Running `dotnet test` will run all tests including Robust Toolbox's (not advised).
 - Running `dotnet test Content.Tests` and `dotnet test Content.IntegrationTests` will run OpenDream's unit tests and integration tests, respectively.
 
 ## Creating Tests
