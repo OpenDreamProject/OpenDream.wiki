@@ -54,9 +54,9 @@ Note that DM tests are detected automatically by the testing framework, therefor
 ## Creating Tests
 First determine if you're writing a unit test or an integration test based on the aforementioned differences. Try to create a unit test unless you need features that are restricted to integration tests.
 
-The entry point for a test is the user-declared `RunTest()` proc. The testing framework will automatically call `RunTest()` when your test executes.
-
 Don't stress about which subdirectory under `Tests` to put your test file in; it is purely organizational and mostly unimportant. 
+
+The entry point for a test is the user-declared `RunTest()` proc. The testing framework will automatically call `RunTest()` when your test executes.
 
 ### Creating Unit Tests
 
