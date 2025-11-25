@@ -60,7 +60,7 @@ The entry point for a test is the user-declared `RunTest()` proc. The testing fr
 2. Declare the `RunTest()` proc: `/proc/RunTest()`.
 3. Put the code you want to execute within that `RunTest()` proc.
 
-By default, a test is expected to compile and run without any compile-time or runtime errors. Most testing in this case is done using `ASSERT()` to check that a value is what we expect it to be. For testing other scenarios, you can use test flags.
+By default, a test is expected to compile and run without any compile-time or runtime errors. Most testing in this case is done using `ASSERT()` to check that a value is what you expect it to be. For testing other scenarios, you can use test flags.
 
 #### Test Flags
 The first line of a unit test can be a DM code comment with a test flag that impacts test behavior.
