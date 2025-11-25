@@ -71,7 +71,7 @@ For example, the first line of your file could be:
 This will cause the test to fail unless `RunTest()` returns `TRUE`.
 
 Here are all of the test flags:
-- `// IGNORE` - This DM file will not be executed as a DM test. Useful for writing helper code that you want to share between multiple tests.
+- `// IGNORE` - This DM file will not be executed as a DM test. Useful for writing helper code that you want to share between multiple tests (just don't forget to `#include` it in your tests).
 - `// RETURN TRUE` - `RunTest()` must return `TRUE` for the test to pass.
 - `// NO RETURN` - `RunTest()` must not return a value at all for the test to pass.
 - `// RUNTIME ERROR` - The test must create a runtime error to pass. Currently, you cannot control _which_ runtime error you're looking for.
