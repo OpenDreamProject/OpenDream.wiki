@@ -56,6 +56,8 @@ First determine if you're writing a unit test or an integration test based on th
 
 The entry point for a test is the user-declared `RunTest()` proc. The testing framework will automatically call `RunTest()` when your test executes.
 
+Don't stress about which subdirectory to put your test under; it is purely organizational and mostly unimportant. 
+
 ### Creating Unit Tests
 
 1. Create a new DM file in `Content.Tests/DMProject/Tests`.
