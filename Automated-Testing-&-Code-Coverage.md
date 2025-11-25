@@ -15,7 +15,7 @@ Robust Toolbox also has its own suite of tests, though running these is typicall
 ### Code Coverage
 Code coverage measures what percentage of OpenDream's source code is actually executed by automated testing and can be used to guide test development. If a piece of code is not covered, it needs tests written for it.
 
-You can peruse OpenDream's code coverage [here](https://app.codecov.io/gh/OpenDreamProject/OpenDream).
+You can peruse OpenDream's code coverage by file [here](https://app.codecov.io/gh/OpenDreamProject/OpenDream).
 
 ### Unit Tests vs Integration Tests
 All of OpenDream's tests are either unit tests or integration tests.
