@@ -79,7 +79,7 @@ Here are all of the test flags:
 - `// RETURN TRUE` - `RunTest()` must return `TRUE` for the test to pass.
 - `// NO RETURN` - `RunTest()` must not return a value at all for the test to pass.
 - `// RUNTIME ERROR` - The test must create a runtime error to pass. Currently, you cannot control _which_ runtime error you're looking for.
-- `// COMPILE ERROR OD####` - The test will only pass if the specified compiler error occurs, where `OD####` is the `WarningCode` for that error (e.g. to test the `PointlessParentCall` pragma I would specify `// COMPILE ERROR OD2205` then include `#pragma PointlessParentCall error` in my code).
+- `// COMPILE ERROR OD####` - The test will only pass if the specified compiler error occurs, where `OD####` is the `WarningCode` for that error (e.g. to test the `PointlessParentCall` pragma you would specify `// COMPILE ERROR OD2205` then include `#pragma PointlessParentCall error` in your code).
 
 ### Creating Integration Tests
 
