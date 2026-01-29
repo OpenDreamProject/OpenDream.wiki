@@ -1,7 +1,7 @@
 ## Introduction
 Note that this guide does not cover more advanced test cases beyond simple DM tests. Please ask on Discord for assistance with advanced testing.
 
-To automate testing of the compiler and runtime, OpenDream (and the underlying Robust Toolbox engine) make use of the `NUnit` testing framework. If needed, you can find further details and documentation of NUnit on their [website](https://nunit.org/). These tests are ran automatically on all pull requests by GitHub Actions.
+To automate testing of the compiler and runtime, OpenDream (and the underlying Robust Toolbox engine) make use of the `NUnit` testing framework. If needed, you can find further details and documentation of NUnit on their [website](https://nunit.org/). These tests are ran automatically on all pull requests by GitHub Actions and can also be ran locally during development.
 
 In most cases, an OpenDream test is simply a self-contained DM code file that attempts to check one of the following pre-defined outcomes:
 - Code successfully compiles and runs without error.
