@@ -58,11 +58,6 @@ while (TRUE)
 ```
 ## 0019 - BadLabel
 A code label could not be resolved by the compiler.
-## 0050 - InvalidReference
-A reference is being treated as a value.
-```dm
-var/meep = .. // OD0050, Attempt to use proc "..()" as value
-```
 ## 0020 - BadFlowStatement
 An invalid `break` or `continue` was attempted
 ```dm
@@ -70,6 +65,11 @@ An invalid `break` or `continue` was attempted
     break // OD0020, Cannot break; not in a loop
 /proc/bar()
     continue // OD0020, Cannot continue; not in a loop
+```
+## 0050 - InvalidReference
+A reference is being treated as a value.
+```dm
+var/meep = .. // OD0050, Attempt to use proc "..()" as value
 ```
 
 ## 0100 - BadArgument
