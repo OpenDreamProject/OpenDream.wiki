@@ -203,7 +203,7 @@ The variable being used for the `::` operator is ambiguous.
     return type::abc // OD2001, Using scope operator :: on a variable named "type" or "parent_type" is ambiguous. Consider changing the variable name from "type".
 ```
 ## 2100 - DuplicateVariable
-The same variable is defined several times.
+The same variable or proc argument is defined multiple times.
 ```dm
 var/x = 3;
 var/x = 5; // OD2100 - x is already defined!
