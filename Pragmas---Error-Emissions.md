@@ -63,6 +63,14 @@ A reference is being treated as a value.
 ```dm
 var/meep = .. // OD0050, Attempt to use proc "..()" as value
 ```
+## 0020 - BadFlowStatement
+An invalid `break` or `continue` was attempted
+```dm
+/proc/foo()
+    break // OD0020, Cannot break; not in a loop
+/proc/bar()
+    continue // OD0020, Cannot continue; not in a loop
+```
 
 ## 0100 - BadArgument
 Emitted when a known-invalid argument is being passed to a proc.
