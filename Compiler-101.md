@@ -50,21 +50,18 @@ The proc declaration constitutes a single inner block. It contains two blocks of
 
 To recap, the parser uses tokens to build the DMAST which is a tree of nodes from the highest level (a file of code) down to blocks of code down to individual constants, statements, and expressions. 
 
-### Step 4 (Deprecated): `DMASTFolder`
-`DMASTFolder` is the legacy implementation of constant folding. It operates at the DMAST level. It is in the process of being phased out and no new code should be added to it. Constant folding is now handled primarily by the peephole optimizer (see later Bytecode Optimization step).
-
-### Step 5: Code Tree
+## Step 4: Code Tree
 `DMCodeTreeBuilder` uses the DMAST to perform several important steps:
-- Step 5.1: Build an equivalent to BYOND's object tree of types, vars, and procs.
-- Step 5.2: For each type's `DMObject`, build its initialization proc. This initializes any non-constant variables on the type when the object is created.
-- Step 5.3: Compile all procs. Each `DMProc` creates a `DMProcBuilder` which processes the proc's arguments and all of the `DMASTProcStatement`s in the proc body. The end result of proc compilation is writing `IAnnotatedBytecode` which consists of `DreamProcOpcode` instructions, data, and other info used for bytecode optimization.
+- Step 4.1: Build an equivalent to BYOND's object tree of types, vars, and procs.
+- Step 4.2: For each type's `DMObject`, build its initialization proc. This initializes any non-constant variables on the type when the object is created.
+- Step 4.3: Compile all procs. Each `DMProc` creates a `DMProcBuilder` which processes the proc's arguments and all of the `DMASTProcStatement`s in the proc body. The end result of proc compilation is writing `IAnnotatedBytecode` which consists of `DreamProcOpcode` instructions, data, and other info used for bytecode optimization.
 
 At this point, DM code compilation is essentially finished. The remaining steps cover `.dmm` map handling, bytecode optimization, JSON emission, etc.
 
-### Step 6: Map Conversion
+## Step 5: Map Conversion
 The compiler converts `.dmm` map files to JSON for inclusion in the final bytecode file. This includes its own preprocessing, lexing, parsing, and JSON conversion. The individual steps are mostly comparable to their DM equivalent, just being performed again on maps.
 
-### Step 7: Bytecode Optimization
+## Step 6: Bytecode Optimization
 The bytecode optimizer takes in a list of the `IAnnotatedBytecode` and performs several optimization passes:
 - Code labels that are not referenced are removed.
 - Code labels that flow directly into other labels are merged and their references are updated.
@@ -79,18 +76,17 @@ Here are the peephole optimizer passes:
 
 All of these optimizations are performed in-place on the list of annotated bytecode; we don't need to convert anything nor construct anything new.
 
-### Step 8: JSON Representation
+## Step 7: JSON Representation
 The results of compilation are saved to a single JSON bytecode file. To do this, each compiled `DMObject` and `DMProc` need to be converted to a JSON representation; these are `DreamTypeJson` and `ProcDefinitionJson`, respectively. The JSON also stores the converted maps, interface files, miscellaneous metadata, and other things that won't be discussed here.
 
 Finally, if there were no compilation errors along the way, the compiler will be successfully finished and we will be left with the compiled JSON file that can be executed by the interpreter.
 
-### Summary
+## Summary
 In conclusion, compilation can be summarized as the following steps:
 1. Preprocessor lexing to make rough imprecise tokens and parsing to handle macros
 2. DM lexing to produce precise tokens
 3. DM parsing to build the DMAST and create statements and expressions
-4. (Deprecated) DMASTFolder
-5. Code tree construction (BYOND object tree, init procs, proc compilation)
-6. Map conversion
-7. Bytecode optimization
-8. JSON representation
+4. Code tree construction (BYOND object tree, init procs, proc compilation)
+5. Map conversion
+6. Bytecode optimization
+7. JSON representation
