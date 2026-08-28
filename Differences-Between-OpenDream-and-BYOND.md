@@ -25,16 +25,10 @@ BYOND uses UTF-8, while C# uses UTF-16. As a result, `length()` and other text p
 The point of OpenDream is not just to provide an open-source implementation of Dream Maker, but to improve on it. These enhancements are currently a very low priority compared to improving BYOND compatibility.
 
 ### Native Linux Support
-All aspects of OpenDream natively support Linux including the client.
-
-### Chromium Embedded Framework
-OpenDream ships with CEF, providing a more modern and feature-filled alternative to BYOND's Internet Explorer 11 (or IE8 on WINE).
+All aspects of OpenDream natively support Linux including the client. OpenDream also uses Chromium Embedded Framework as its embedded browser which avoids the need for Windows compatibility layers such as Wine or Proton.
 
 ### 64-bit
 OpenDream targets 64-bit operating systems, whereas 32-bit BYOND is limited to a maximum of 4GB of memory. This significant increase in memory capacity enables developers to completely ignore memory efficiency on a level not seen since modded Minecraft.
-
-### Faster Compile Times
-BYOND is very slow to compile large codebases like SS13 by normal compiler standards. Your mileage will vary by hardware, but our compiler generally can bring times from a minute or so down to ~10s or less. Note that subsequent compiles are even faster than the first run.
 
 ### Profiler
 OpenDream supports profiling DM code using the Tracy profiler. More details can be found on the dedicated [profiling page](https://github.com/OpenDreamProject/OpenDream/wiki/Profiling).
