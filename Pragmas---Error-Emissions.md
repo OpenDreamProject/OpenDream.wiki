@@ -307,11 +307,18 @@ Emitted when a global proc is overridden, which BYOND silently ignores.
 Emitted attempting to index a datum, which is now a runtime error in BYOND 515.1641+
 ```dm
 var/datum/foo = new
-world.log << foo["bar"] // OD2304, "Invalid index operation. datum[] index operations are not valid starting in BYOND 515.1641
+world.log << foo["bar"] // OD2304, Invalid index operation. datum[] index operations are not valid starting in BYOND 515.1641
 ```
 ## 2401 - DanglingVarType
 **Note:** Not currently implemented. 
 For types inferred by a particular var definition and nowhere else, that ends up not existing (not forced-fatal because BYOND doesn't always error)
+## 2402 - DanglingSyntax
+Emitted for "dangling" syntax after an identifier that does not do anything. 
+```dm
+if(some_var. && somevar.foo) // OD2402, Dangling '.' operator does nothing and should be removed
+```
+Not emitted in cases that BYOND & OD would otherwise legitimately error on.
+
 ## 2500 - MissingInterpolatedExpression
 A text macro (`\ref`, `\a`, `\him`, etc) was missing a required interpolated expression.
 ```dm
