@@ -3,11 +3,11 @@ This guide is intended for users with minor experience with VSCode, such as work
 
 ## Step 0: Install Dependencies & Extensions
 Install the following extensions:
-.NET Install Tools: ms-dotnettools.vscode-dotnet-runtime
-C# for VSCode: ms-dotnettools.csharp
-C# Dev Kit: ms-dotnettools.csdevkit
-OpenDream Dev Tools: ss13.opendream
-DreamMaker Language Client: platymuus.dm-langclient
+* .NET Install Tools: ms-dotnettools.vscode-dotnet-runtime
+* C# for VSCode: ms-dotnettools.csharp
+* C# Dev Kit: ms-dotnettools.csdevkit
+* OpenDream Dev Tools: ss13.opendream
+* DreamMaker Language Client: platymuus.dm-langclient
 
 Install .NET 10 using your preferred method, such as the [website](https://dotnet.microsoft.com/en-us/download/dotnet/10.0)or via `winget install -e --id Microsoft.DotNet.SDK.10`.
 
