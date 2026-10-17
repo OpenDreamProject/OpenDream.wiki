@@ -87,3 +87,22 @@ After building OpenDream and compiling a JSON, create a `launch.json` within `.v
 }
 ```
 Replace the `opendream.jsonpath` cvar with the path to your json. Now, you can launch the debug task with F5 and debug the Server side of your code.
+
+## Bonus: Compile Before Building
+Add the following task to your `tasks.json`:
+```json
+		{
+			"label": "Compile OpenDream Project",
+			"type": "process",
+			"command": "${workspaceFolder}/bin/DMCompiler/DMCompiler.exe",
+			"args": [
+				"C:/Users/Kapu/nvme_Programming/VSCode/DM/Gameserver/daedalus.dme"
+			],
+			"group": {
+				"kind": "build",
+				"isDefault": true
+			},
+			"problemMatcher": ["$openDreamCompiler"]
+		}
+```
+Replace the argument path with your dme path, and change `launch.json`, adding `"preLaunchTask": "Compile OpenDream Project"` to the launch configuration.
