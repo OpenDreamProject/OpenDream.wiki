@@ -9,7 +9,7 @@ Install the following extensions:
 * OpenDream Dev Tools: ss13.opendream
 * DreamMaker Language Client: platymuus.dm-langclient
 
-Install .NET 10 using your preferred method, such as the [website](https://dotnet.microsoft.com/en-us/download/dotnet/10.0)or via `winget install -e --id Microsoft.DotNet.SDK.10`.
+Install .NET 10 using your preferred method, such as the [website](https://dotnet.microsoft.com/en-us/download/dotnet/10.0) or via `winget install -e --id Microsoft.DotNet.SDK.10`.
 
 ## Step 1: Fork & Clone
 Fork the repository on Github. Clone your fork using your preferred method, such as VSCode's integrated git tools `CTRL + SHIFT + P -> Git: Clone`.
@@ -87,7 +87,7 @@ After building OpenDream and compiling a JSON, create a `launch.json` within `.v
 ```
 Replace the `opendream.jsonpath` cvar with the path to your json. Now, you can launch the debug task with F5 and debug the Server side of your code.
 
-## Bonus: Compile Before Building
+## Bonus: Compile Before Debugging
 Add the following task to your `tasks.json`:
 ```json
 		{
