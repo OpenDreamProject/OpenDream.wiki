@@ -31,7 +31,40 @@ After you have a compiled JSON, invoke the server passing in your json file. `bi
 ## Step 5: Debugging
 There's two ways to debug with OpenDream, just OpenDream, and OpenDream + Dreammaker. The second way I have tried for several hours to get working but I can never remember how to do it and it stops working again.
 
-### Just the Dream
+### Dual Debugging
+After building OpenDream and compiling a JSON, create a `launch.json` within `.vscode`, and paste in the following:
+```
+{
+	"configurations": [
+		{
+			"type": "opendream",
+			"request": "launch",
+			"name": "Debug OpenDream",
+			"preLaunchTask": "OpenDream: compile",
+			"json_path": "C:/Users/Kapu/nvme_Programming/VSCode/DM/Gameserver/daedalus.json"
+		},
+	]
+}
+```
+Replace the `json_path` argument with the path to your compiled JSON. Create `tasks.json` in the same location, and insert the following:
+```
+{
+	"version": "2.0.0",
+	"tasks":[
+		{
+			"type": "opendream",
+			"problemMatcher": [
+				"$openDreamCompiler"
+			],
+			"group": "build",
+			"label": "OpenDream: compile"
+		},
+	]
+}
+```
+You should now be able to press F5 and it will launch the debugger for both C# and Dreammaker.
+
+### The Extension Doesn't Work
 After building OpenDream and compiling a JSON, create a `launch.json` within `.vscode`, and paste in the following:
 ```
 {
@@ -53,4 +86,4 @@ After building OpenDream and compiling a JSON, create a `launch.json` within `.v
 	]
 }
 ```
-Replace the `opendream.jsonpath` cvar with the path to your json. Now, you can launch the debug task with F5 and debug the Server side of your code!
+Replace the `opendream.jsonpath` cvar with the path to your json. Now, you can launch the debug task with F5 and debug the Server side of your code.
