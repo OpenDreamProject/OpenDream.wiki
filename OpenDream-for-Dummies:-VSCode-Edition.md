@@ -33,34 +33,36 @@ There's two ways to debug with OpenDream, just OpenDream, and OpenDream + Dreamm
 
 ### Dual Debugging
 After building OpenDream and compiling a JSON, create a `launch.json` within `.vscode`, and paste in the following:
-```
+```json
 {
 	"configurations": [
 		{
 			"type": "opendream",
 			"request": "launch",
 			"name": "Debug OpenDream",
+			"preLaunchTask": "Compile OpenDream Project",
 			"json_path": "C:/Users/Kapu/nvme_Programming/VSCode/DM/Gameserver/daedalus.json"
 		},
 	]
 }
 ```
 Replace the `json_path` argument with the path to your compiled JSON. Create `tasks.json` in the same location, and insert the following:
-```
-{
-	"version": "2.0.0",
-	"tasks":[
+```json
 		{
-			"type": "opendream",
-			"problemMatcher": [
-				"$openDreamCompiler"
+			"label": "Compile OpenDream Project",
+			"type": "process",
+			"command": "${workspaceFolder}/bin/DMCompiler/DMCompiler.exe",
+			"args": [
+				"C:/Users/Kapu/nvme_Programming/VSCode/DM/Gameserver/daedalus.dme"
 			],
-			"group": "build",
-			"label": "OpenDream: compile"
-		},
-	]
-}
+			"group": {
+				"kind": "build",
+				"isDefault": true
+			},
+			"problemMatcher": ["$openDreamCompiler"]
+		}
 ```
+Replace the argument path with your dme path, and change `launch.json`, adding `"preLaunchTask": "Compile OpenDream Project"` to the launch configuration.
 You should now be able to press F5 and it will launch the debugger for both C# and Dreammaker.
 
 ### The Extension Doesn't Work
@@ -84,24 +86,3 @@ After building OpenDream and compiling a JSON, create a `launch.json` within `.v
 		}
 	]
 }
-```
-Replace the `opendream.jsonpath` cvar with the path to your json. Now, you can launch the debug task with F5 and debug the Server side of your code.
-
-## Bonus: Compile Before Debugging
-Add the following task to your `tasks.json`:
-```json
-		{
-			"label": "Compile OpenDream Project",
-			"type": "process",
-			"command": "${workspaceFolder}/bin/DMCompiler/DMCompiler.exe",
-			"args": [
-				"C:/Users/Kapu/nvme_Programming/VSCode/DM/Gameserver/daedalus.dme"
-			],
-			"group": {
-				"kind": "build",
-				"isDefault": true
-			},
-			"problemMatcher": ["$openDreamCompiler"]
-		}
-```
-Replace the argument path with your dme path, and change `launch.json`, adding `"preLaunchTask": "Compile OpenDream Project"` to the launch configuration.
