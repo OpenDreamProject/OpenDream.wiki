@@ -40,7 +40,6 @@ After building OpenDream and compiling a JSON, create a `launch.json` within `.v
 			"type": "opendream",
 			"request": "launch",
 			"name": "Debug OpenDream",
-			"preLaunchTask": "OpenDream: compile",
 			"json_path": "C:/Users/Kapu/nvme_Programming/VSCode/DM/Gameserver/daedalus.json"
 		},
 	]
